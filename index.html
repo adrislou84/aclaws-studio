@@ -23,7 +23,9 @@
               rose: '#E88D9E',
               gold: '#F59E0B',
               goldLight: '#FBBF24',
-              mint: '#34D399',
+              mint: '#10B981',
+              mintLight: '#34D399',
+              purple: '#8B5CF6',
               dark: '#111115',
               surface: '#1A1A22',
               card: '#23232E',
@@ -50,21 +52,21 @@
     .studio-bg {
       background-color: #13131A;
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(255, 42, 133, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 18% 20%, rgba(255, 42, 133, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 82% 25%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
         radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 22px 22px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
     }
     .checkerboard {
       background-image:
-        linear-gradient(45deg, #252532 25%, transparent 25%),
-        linear-gradient(-45deg, #252532 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #252532 75%),
-        linear-gradient(-45deg, transparent 75%, #252532 75%);
+        linear-gradient(45deg, #262634 25%, transparent 25%),
+        linear-gradient(-45deg, #262634 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #262634 75%),
+        linear-gradient(-45deg, transparent 75%, #262634 75%);
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
-    /* Custom Scrollbars */
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -73,7 +75,7 @@
       background: #1A1A22;
     }
     ::-webkit-scrollbar-thumb {
-      background: #383848;
+      background: #3A3A4A;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
@@ -101,12 +103,12 @@
 <body class="flex flex-col h-[100dvh] w-full overflow-hidden select-none">
 
   <!-- TOP HEADER BAR -->
-  <header class="bg-brand-surface border-b border-white/10 px-3 lg:px-5 py-2 flex items-center justify-between gap-2 shrink-0 z-30">
-    <!-- Brand Identity & Set Name -->
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-gradient-to-br from-brand-pink via-brand-rose to-brand-goldLight p-[2px] shrink-0 shadow-lg">
+  <header class="bg-brand-surface border-b border-white/10 px-2.5 sm:px-4 lg:px-5 py-2 flex items-center justify-between gap-2 shrink-0 z-30">
+    <!-- Brand Logo & Set Name -->
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-gradient-to-br from-brand-pink via-brand-purple to-brand-goldLight p-[2px] shrink-0 shadow-lg">
         <div class="w-full h-full bg-brand-dark rounded-[10px] flex items-center justify-center">
-          <span class="font-serif italic font-bold text-base lg:text-lg bg-gradient-to-tr from-brand-goldLight to-brand-pink bg-clip-text text-transparent">AC</span>
+          <span class="font-serif italic font-bold text-base lg:text-lg bg-gradient-to-tr from-brand-goldLight via-brand-pink to-brand-mintLight bg-clip-text text-transparent">AC</span>
         </div>
       </div>
       <div class="min-w-0">
@@ -114,69 +116,65 @@
           <h1 class="font-display font-bold text-sm sm:text-base lg:text-lg tracking-wide text-white truncate">
             A Claws Studios
           </h1>
-          <span class="hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-brand-pink/20 text-brand-pink border border-brand-pink/30">
-            Pro Sketch Lab
+          <span class="hidden xl:inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-brand-purple/20 text-purple-300 border border-brand-purple/40">
+            Pro 3D Studio
           </span>
         </div>
         <div class="flex items-center gap-1.5">
           <input id="projectTitleInput" type="text" value="Set Fantasía Pop"
-            class="bg-transparent text-xs text-gray-300 focus:text-brand-mint focus:outline-none border-b border-transparent focus:border-brand-mint w-28 sm:w-44 truncate"
-            title="Haz clic para cambiar el nombre del set" />
-          <span id="saveIndicator" class="text-[10px] text-brand-mint font-medium hidden sm:inline">● Guardado</span>
+            class="bg-transparent text-xs text-gray-300 focus:text-brand-mintLight focus:outline-none border-b border-transparent focus:border-brand-mint w-24 sm:w-40 truncate"
+            title="Haz clic para renombrar tu set" />
+          <span id="saveIndicator" class="text-[10px] text-brand-mintLight font-medium hidden sm:inline">● Guardado</span>
         </div>
       </div>
     </div>
 
-    <!-- Center Mode Switcher (Always Visible & Centered) -->
+    <!-- Center Mode Switcher -->
     <nav class="flex items-center bg-brand-dark p-1 rounded-xl border border-white/10 shrink-0">
-      <button onclick="setViewMode('single')" id="nav-single" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-brand-pink text-white shadow">
+      <button onclick="setViewMode('single')" id="nav-single" class="px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition bg-brand-pink text-white shadow">
         Uña Detalle
       </button>
-      <button onclick="setViewMode('set')" id="nav-set" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-gray-400 hover:text-white">
+      <button onclick="setViewMode('set')" id="nav-set" class="px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-400 hover:text-white">
         Set 5 Uñas
       </button>
-      <button onclick="setViewMode('tryon')" id="nav-tryon" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-gray-400 hover:text-white">
+      <button onclick="setViewMode('tryon')" id="nav-tryon" class="px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-gray-400 hover:text-white">
         Foto en Mano
       </button>
     </nav>
 
-    <!-- Right Utility Actions -->
-    <div class="flex items-center gap-1.5 shrink-0">
-      <button onclick="openProjectsModal()" class="px-2.5 py-1.5 rounded-xl bg-brand-card hover:bg-white/10 text-gray-200 border border-white/10 text-xs font-bold flex items-center gap-1 transition" title="Mis Proyectos Guardados">
-        <svg class="w-4 h-4 text-brand-mint" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
-        <span class="hidden md:inline">Proyectos</span>
+    <!-- Desktop Right Utility Actions (Also accessible via Mobile Tab 4) -->
+    <div class="hidden sm:flex items-center gap-1.5 shrink-0">
+      <button onclick="openProjectsModal()" class="px-2.5 py-1.5 rounded-xl bg-brand-card hover:bg-white/10 text-gray-200 border border-white/10 text-xs font-bold flex items-center gap-1.5 transition">
+        <svg class="w-4 h-4 text-brand-mintLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+        <span>Proyectos</span>
       </button>
-      <button onclick="openExportModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-brand-dark font-extrabold text-xs flex items-center gap-1 shadow hover:brightness-110 transition">
+      <button onclick="openExportModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-brand-dark font-extrabold text-xs flex items-center gap-1.5 shadow hover:brightness-110 transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
         <span>Exportar HD</span>
       </button>
     </div>
   </header>
 
-  <!-- MAIN RESPONSIVE WORKSPACE
-       - Desktop (lg:): 3 columns occupying 100% remaining height (Left w-72, Center flex-1, Right w-80)
-       - Mobile/Tablet (<1024px): Top half = Canvas stage (46dvh in portrait, left side in landscape), Bottom half = Tabbed controls -->
+  <!-- MAIN RESPONSIVE WORKSPACE -->
   <div class="flex-1 flex flex-col landscape:flex-row lg:flex-row min-h-0 w-full overflow-hidden">
 
-    <!-- CENTER CANVAS STAGE (First in DOM on mobile so it stays pinned on top / left) -->
-    <main class="order-1 lg:order-2 w-full h-[46dvh] landscape:w-[54%] landscape:h-full lg:w-auto lg:h-full lg:flex-1 studio-bg relative flex flex-col items-center justify-center overflow-hidden border-b landscape:border-b-0 landscape:border-r lg:border-b-0 border-white/10">
+    <!-- CENTER CANVAS STAGE -->
+    <main class="order-1 lg:order-2 w-full h-[45dvh] landscape:w-[52%] landscape:h-full lg:w-auto lg:h-full lg:flex-1 studio-bg relative flex flex-col items-center justify-center overflow-hidden border-b landscape:border-b-0 landscape:border-r lg:border-b-0 border-white/10">
 
-      <!-- Top Floating Finger Quick-Bar + History Controls -->
-      <div class="w-full px-3 pt-2 flex items-center justify-between gap-2 z-20 shrink-0">
-        <!-- 5 Fingers Selector Pills -->
-        <div id="topFingerBar" class="flex items-center gap-1 bg-brand-surface/90 backdrop-blur p-1 rounded-xl border border-white/10 overflow-x-auto max-w-[68%]">
+      <!-- Floating Top Finger Bar + Undo/Redo/Clear -->
+      <div class="w-full px-2.5 sm:px-4 pt-2 flex items-center justify-between gap-2 z-20 shrink-0">
+        <div id="topFingerBar" class="flex items-center gap-1 bg-brand-surface/90 backdrop-blur p-1 rounded-xl border border-white/10 overflow-x-auto max-w-[70%]">
           <!-- Populated by JS -->
         </div>
 
-        <!-- Undo / Redo / Clear -->
         <div class="flex items-center gap-1 bg-brand-surface/90 backdrop-blur p-1 rounded-xl border border-white/10 shrink-0">
-          <button onclick="undo()" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 text-xs font-bold" title="Deshacer">
+          <button onclick="undo()" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-200" title="Deshacer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a5.5 5.5 0 015.5 5.5v0a5.5 5.5 0 01-5.5 5.5H11"/></svg>
           </button>
-          <button onclick="redo()" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-200 text-xs font-bold" title="Rehacer">
+          <button onclick="redo()" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-200" title="Rehacer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 14l5-5-5-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 9H9.5A5.5 5.5 0 004 14.5v0A5.5 5.5 0 009.5 20H13"/></svg>
           </button>
-          <button onclick="clearCurrentLayer()" class="p-1.5 rounded-lg hover:bg-red-500/20 text-red-400 text-xs font-bold" title="Limpiar capa actual">
+          <button onclick="clearCurrentLayer()" class="p-1.5 rounded-lg hover:bg-red-500/20 text-red-400" title="Limpiar capa actual">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           </button>
         </div>
@@ -184,18 +182,18 @@
 
       <!-- STAGE 1: SINGLE NAIL DETAIL VIEW -->
       <div id="stage-single" class="flex-1 w-full flex items-center justify-center p-2 sm:p-4 min-h-0 relative">
-        <canvas id="singleCanvas" class="touch-none cursor-crosshair drop-shadow-[0_18px_32px_rgba(0,0,0,0.7)] rounded-2xl"></canvas>
+        <canvas id="singleCanvas" class="touch-none cursor-crosshair drop-shadow-[0_18px_32px_rgba(0,0,0,0.75)] rounded-2xl"></canvas>
       </div>
 
-      <!-- STAGE 2: SET 5 NAILS (ALL 5 FINGERS CENTERED & SCALED TO FIT) -->
+      <!-- STAGE 2: SET 5 NAILS (ALL 5 FINGERS ALWAYS COMPLETE & CENTERED SIDE-BY-SIDE) -->
       <div id="stage-set" class="hidden flex-1 w-full flex flex-col items-center justify-center px-2 sm:px-4 py-2 min-h-0">
         <div id="setRowWrapper" class="w-full flex-1 flex items-center justify-center min-h-0">
-          <div id="setNailsRow" class="flex items-end justify-center gap-1.5 sm:gap-3 md:gap-5 w-full max-w-4xl">
+          <div id="setNailsRow" class="flex items-end justify-center gap-1 sm:gap-2.5 md:gap-4 w-full max-w-4xl">
             <!-- 5 Nails populated & dynamically scaled by JS -->
           </div>
         </div>
-        <p class="text-[11px] text-gray-300 bg-brand-surface/85 px-3 py-1 rounded-full border border-white/10 mt-1 shrink-0">
-          Toca una uña para seleccionarla o dibuja directamente encima de cualquiera
+        <p class="text-[10px] sm:text-[11px] text-gray-300 bg-brand-surface/85 px-3 py-1 rounded-full border border-white/10 mt-1 shrink-0">
+          Toca una uña para seleccionarla o dibuja y arrastra charms directamente
         </p>
       </div>
 
@@ -204,52 +202,54 @@
         <div class="flex-1 w-full flex items-center justify-center min-h-0">
           <canvas id="tryOnCanvas" class="rounded-2xl border border-white/15 shadow-2xl max-w-full max-h-full touch-none"></canvas>
         </div>
-        <!-- Floating Try-On Action Bar -->
         <div class="flex flex-wrap items-center justify-center gap-1.5 bg-brand-surface/95 backdrop-blur px-2.5 py-1.5 rounded-2xl border border-white/15 mt-1.5 shrink-0 z-20">
-          <label class="px-2.5 py-1.5 rounded-xl bg-brand-pink hover:bg-pink-600 text-white text-[11px] font-bold cursor-pointer transition">
+          <label class="px-2.5 py-1 rounded-xl bg-brand-pink hover:bg-pink-600 text-white text-[11px] font-bold cursor-pointer transition">
             Subir Foto Mano
             <input type="file" accept="image/*" class="hidden" onchange="handleHandUpload(event)">
           </label>
-          <button onclick="openCameraModal('hand')" class="px-2.5 py-1.5 rounded-xl bg-brand-mint text-brand-dark text-[11px] font-extrabold hover:brightness-105 transition">
+          <button onclick="openCameraModal('hand')" class="px-2.5 py-1 rounded-xl bg-brand-mint text-brand-dark text-[11px] font-extrabold hover:brightness-105 transition">
             Cámara en Vivo
           </button>
-          <button onclick="resetTryOnPositions()" class="px-2.5 py-1.5 rounded-xl bg-brand-card text-gray-200 text-[11px] font-bold border border-white/10">
-            Centrar Tips
+          <button onclick="resetTryOnPositions()" class="px-2 py-1 rounded-xl bg-brand-card text-gray-200 text-[11px] font-bold border border-white/10">
+            Centrar
           </button>
           <div class="flex items-center gap-1.5 pl-1 border-l border-white/10 text-[10px] text-gray-300">
             <span>Escala:</span>
-            <input type="range" id="tryOnScaleSlider" min="0.4" max="2.0" step="0.05" value="1" class="w-16 sm:w-20" oninput="updateTryOnTipTransform()">
+            <input type="range" id="tryOnScaleSlider" min="0.4" max="2.0" step="0.05" value="1" class="w-14 sm:w-20" oninput="updateTryOnTipTransform()">
             <span>Giro:</span>
-            <input type="range" id="tryOnAngleSlider" min="-180" max="180" step="2" value="0" class="w-16 sm:w-20" oninput="updateTryOnTipTransform()">
+            <input type="range" id="tryOnAngleSlider" min="-180" max="180" step="2" value="0" class="w-14 sm:w-20" oninput="updateTryOnTipTransform()">
           </div>
         </div>
       </div>
     </main>
 
-    <!-- MOBILE/TABLET BOTTOM TABS + PANELS WRAPPER (<1024px) & DESKTOP SIDEBARS (lg:) -->
-    <div class="order-2 lg:order-1 flex-1 landscape:w-[46%] landscape:h-full lg:w-auto lg:h-full lg:flex-none flex flex-col lg:flex-row min-h-0 bg-brand-surface overflow-hidden">
+    <!-- MOBILE/TABLET TABBED PANEL CONTAINER + DESKTOP LEFT SIDEBAR -->
+    <div class="order-2 lg:order-1 flex-1 landscape:w-[48%] landscape:h-full lg:w-auto lg:h-full lg:flex-none flex flex-col lg:flex-row min-h-0 bg-brand-surface overflow-hidden">
 
-      <!-- Mobile Tab Bar (Hidden on Desktop lg:) -->
-      <div class="grid grid-cols-3 gap-1 p-1.5 bg-brand-dark border-b border-white/10 lg:hidden shrink-0">
-        <button onclick="setMobileTab('tools')" id="mobtab-tools" class="py-2 rounded-xl text-xs font-bold bg-brand-pink text-white transition">
-          Herramientas & Forma
+      <!-- Mobile 4-Tab Bar (<1024px) -->
+      <div class="grid grid-cols-4 gap-1 p-1.5 bg-brand-dark border-b border-white/10 lg:hidden shrink-0">
+        <button onclick="setMobileTab('tools')" id="mobtab-tools" class="py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-brand-pink text-white transition truncate">
+          Formas & Pincel
         </button>
-        <button onclick="setMobileTab('colors')" id="mobtab-colors" class="py-2 rounded-xl text-xs font-bold bg-brand-card text-gray-400 transition">
+        <button onclick="setMobileTab('colors')" id="mobtab-colors" class="py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-brand-card text-gray-400 transition truncate">
           Colores & Efectos
         </button>
-        <button onclick="setMobileTab('charms')" id="mobtab-charms" class="py-2 rounded-xl text-xs font-bold bg-brand-card text-gray-400 transition">
-          Charms 3D & Foto
+        <button onclick="setMobileTab('charms')" id="mobtab-charms" class="py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-brand-card text-gray-400 transition truncate">
+          Charms 3D
+        </button>
+        <button onclick="setMobileTab('export')" id="mobtab-export" class="py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold bg-brand-card text-gray-400 transition truncate">
+          Guardar/Export
         </button>
       </div>
 
-      <!-- LEFT SIDEBAR (DESKTOP) / TAB 1 (MOBILE): TOOLS, SHAPE, LAYERS -->
+      <!-- LEFT SIDEBAR (DESKTOP) / TAB 1 (MOBILE): SHAPE, LENGTH, BRUSHES, LAYERS -->
       <aside id="panel-tools" class="w-full lg:w-72 h-full overflow-y-auto p-3 space-y-3 border-r border-white/10 shrink-0">
 
         <!-- Tip Shape & Length -->
-        <div class="bg-brand-dark/80 p-2.5 rounded-2xl border border-white/10 space-y-2">
+        <div class="bg-brand-dark/85 p-2.5 rounded-2xl border border-white/10 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-goldLight">Forma & Largo del Tip</span>
-            <button onclick="applyShapeToAllNails()" class="text-[10px] font-bold text-brand-mint hover:underline">
+            <button onclick="applyShapeToAllNails()" class="text-[10px] font-bold text-brand-mintLight hover:underline">
               Aplicar a las 5
             </button>
           </div>
@@ -271,33 +271,33 @@
           </div>
         </div>
 
-        <!-- Drawing & Charm Move Tools -->
-        <div class="bg-brand-dark/80 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
+        <!-- Brushes & Charm Move Tool -->
+        <div class="bg-brand-dark/85 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-pink">Herramientas</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-pink">Pinceles & Herramientas</span>
             <button id="symmetryBtn" onclick="toggleSymmetry()" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-card text-gray-400 border border-white/10">
               Simetría: OFF
             </button>
           </div>
 
           <div class="grid grid-cols-3 gap-1.5" id="toolsGrid">
-            <button onclick="selectTool('brush')" data-tool="brush" class="tool-btn p-2 rounded-xl bg-brand-pink text-white text-[11px] font-bold flex flex-col items-center gap-0.5">
-              <span>Pincel Fino</span>
+            <button onclick="selectTool('brush')" data-tool="brush" class="tool-btn p-2 rounded-xl bg-brand-pink text-white text-[11px] font-bold">
+              Pincel Fino
             </button>
-            <button onclick="selectTool('airbrush')" data-tool="airbrush" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold flex flex-col items-center gap-0.5">
-              <span>Aerógrafo</span>
+            <button onclick="selectTool('airbrush')" data-tool="airbrush" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold">
+              Aerógrafo
             </button>
-            <button onclick="selectTool('gel3d')" data-tool="gel3d" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold flex flex-col items-center gap-0.5">
-              <span>Gel 3D</span>
+            <button onclick="selectTool('gel3d')" data-tool="gel3d" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold">
+              Gel 3D
             </button>
-            <button onclick="selectTool('fill')" data-tool="fill" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold flex flex-col items-center gap-0.5">
-              <span>Relleno</span>
+            <button onclick="selectTool('fill')" data-tool="fill" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold">
+              Relleno
             </button>
-            <button onclick="selectTool('eraser')" data-tool="eraser" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold flex flex-col items-center gap-0.5">
-              <span>Borrador</span>
+            <button onclick="selectTool('eraser')" data-tool="eraser" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 text-[11px] font-bold">
+              Borrador
             </button>
-            <button onclick="selectTool('moveCharm')" data-tool="moveCharm" class="tool-btn p-2 rounded-xl bg-brand-card text-brand-goldLight border border-brand-gold/30 text-[11px] font-bold flex flex-col items-center gap-0.5">
-              <span>Mover Charm</span>
+            <button onclick="selectTool('moveCharm')" data-tool="moveCharm" class="tool-btn p-2 rounded-xl bg-brand-card text-brand-goldLight border border-brand-gold/30 text-[11px] font-bold">
+              Mover Charm
             </button>
           </div>
 
@@ -312,7 +312,7 @@
             <div>
               <div class="flex justify-between text-[11px] text-gray-300 mb-1">
                 <span>Opacidad</span>
-                <span id="brushOpacityText" class="font-bold text-brand-mint">100%</span>
+                <span id="brushOpacityText" class="font-bold text-brand-mintLight">100%</span>
               </div>
               <input type="range" min="10" max="100" value="100" class="w-full" oninput="setBrushOpacity(this.value)">
             </div>
@@ -320,8 +320,8 @@
         </div>
 
         <!-- Layers Selector -->
-        <div class="bg-brand-dark/80 p-2.5 rounded-2xl border border-white/10 space-y-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-mint block">Capas de la Uña</span>
+        <div class="bg-brand-dark/85 p-2.5 rounded-2xl border border-white/10 space-y-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-mintLight block">Capas de la Uña</span>
           <button onclick="selectLayer('art')" data-layer="art" class="layer-btn w-full px-3 py-2 rounded-xl bg-brand-pink/20 border border-brand-pink flex items-center justify-between text-xs font-bold text-white">
             <span>Capa 2: Line Art & Gel 3D</span>
             <span class="text-[10px] text-brand-pink">Activa</span>
@@ -335,15 +335,15 @@
 
     </div>
 
-    <!-- RIGHT SIDEBAR (DESKTOP) / TABS 2 & 3 (MOBILE): COLORS, EFFECTS & 3D CHARMS -->
-    <aside id="rightSidebarWrapper" class="order-3 hidden lg:flex lg:w-80 h-full bg-brand-surface border-l border-white/10 flex-col overflow-y-auto p-3 space-y-3 shrink-0">
+    <!-- RIGHT SIDEBAR (DESKTOP) / TABS 2, 3 & 4 (MOBILE): COLORS, EFFECTS, 3D CHARMS, PROJECTS/EXPORT -->
+    <aside id="rightSidebarWrapper" class="order-3 hidden lg:flex lg:w-80 xl:w-[340px] h-full bg-brand-surface border-l border-white/10 flex-col overflow-y-auto p-3 space-y-3 shrink-0">
 
       <!-- SECTION A: COLORS & EFFECTS (Mobile Tab: colors) -->
       <div id="section-colors" class="space-y-3">
         <!-- Surface Finishes -->
-        <div class="bg-brand-dark/80 p-2.5 rounded-2xl border border-white/10 space-y-2">
+        <div class="bg-brand-dark/85 p-2.5 rounded-2xl border border-white/10 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-mint">Acabado & Efecto Real</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-mintLight">Acabado & Efecto Real</span>
             <button onclick="applyBaseAndEffectToAll()" class="text-[10px] font-bold text-brand-goldLight hover:underline">
               Copiar a las 5
             </button>
@@ -357,21 +357,19 @@
             <button onclick="setNailEffect('jelly')" data-effect="jelly" class="effect-btn py-1.5 px-2 rounded-xl text-[11px] font-bold bg-brand-card text-gray-300">Jelly</button>
           </div>
 
-          <!-- Cat-Eye Magnetic Angle -->
           <div id="catEyeAngleBox" class="hidden pt-1 border-t border-white/10">
-            <div class="flex justify-between text-[10px] text-brand-mint mb-1">
+            <div class="flex justify-between text-[10px] text-brand-mintLight mb-1">
               <span>Ángulo Magnético Cat-Eye</span>
               <span id="catEyeAngleText">45°</span>
             </div>
             <input type="range" min="0" max="360" value="45" class="w-full" oninput="setCatEyeAngle(this.value)">
           </div>
 
-          <!-- Quick Ombré Generator -->
           <div class="pt-1.5 border-t border-white/10 flex items-center justify-between gap-2">
             <span class="text-[11px] text-gray-300 font-semibold">Ombré:</span>
             <div class="flex items-center gap-1.5">
               <input type="color" id="ombreTopColor" value="#FF2A85" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
-              <input type="color" id="ombreTipColor" value="#34D399" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
+              <input type="color" id="ombreTipColor" value="#10B981" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
               <button onclick="applyOmbreGradient()" class="px-2.5 py-1 rounded-lg bg-brand-card hover:bg-brand-pink text-[10px] font-bold text-white border border-white/10">
                 Aplicar
               </button>
@@ -380,7 +378,7 @@
         </div>
 
         <!-- Color Palette Studio -->
-        <div class="bg-brand-dark/80 p-2.5 rounded-2xl border border-white/10 space-y-2">
+        <div class="bg-brand-dark/85 p-2.5 rounded-2xl border border-white/10 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-pink">Paleta de Color</span>
             <div class="flex items-center gap-1.5">
@@ -389,46 +387,72 @@
             </div>
           </div>
 
-          <!-- Palette Categories -->
           <div class="flex gap-1 overflow-x-auto pb-1 text-[10px] font-bold" id="paletteCategoryTabs">
             <button onclick="selectPaletteCategory('neon')" data-cat="neon" class="pal-cat-btn px-2 py-1 rounded-lg bg-brand-pink text-white whitespace-nowrap">Neón Pop</button>
             <button onclick="selectPaletteCategory('coquette')" data-cat="coquette" class="pal-cat-btn px-2 py-1 rounded-lg bg-brand-card text-gray-400 whitespace-nowrap">Coquette</button>
             <button onclick="selectPaletteCategory('nude')" data-cat="nude" class="pal-cat-btn px-2 py-1 rounded-lg bg-brand-card text-gray-400 whitespace-nowrap">Nudes</button>
             <button onclick="selectPaletteCategory('dark')" data-cat="dark" class="pal-cat-btn px-2 py-1 rounded-lg bg-brand-card text-gray-400 whitespace-nowrap">Dark/Goth</button>
             <button onclick="selectPaletteCategory('metal')" data-cat="metal" class="pal-cat-btn px-2 py-1 rounded-lg bg-brand-card text-gray-400 whitespace-nowrap">Metálicos</button>
-            <button onclick="selectPaletteCategory('scanned')" data-cat="scanned" class="pal-cat-btn px-2 py-1 rounded-lg bg-brand-card text-brand-mint whitespace-nowrap">Escaneados</button>
+            <button onclick="selectPaletteCategory('scanned')" data-cat="scanned" class="pal-cat-btn px-2 py-1 rounded-lg bg-brand-card text-brand-mintLight whitespace-nowrap">Escaneados</button>
           </div>
 
-          <!-- Swatches Grid -->
           <div id="swatchesGrid" class="grid grid-cols-7 gap-1.5">
             <!-- Populated by JS -->
+          </div>
+
+          <!-- Color Scanner from Photo -->
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-1.5">
+            <span class="text-[10px] text-gray-400 font-semibold">Capturar de foto:</span>
+            <div class="flex gap-1">
+              <label class="px-2 py-1 rounded-lg bg-brand-card hover:bg-white/10 text-white text-[10px] font-bold cursor-pointer border border-white/10">
+                Subir
+                <input type="file" accept="image/*" class="hidden" onchange="scanColorsFromFile(event)">
+              </label>
+              <button onclick="openCameraModal('scanner')" class="px-2 py-1 rounded-lg bg-brand-mint/20 text-brand-mintLight text-[10px] font-bold border border-brand-mint/30">
+                Cámara
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- SECTION B: 3D VECTOR CHARMS & PHOTO SCANNER (Mobile Tab: charms) -->
+      <!-- SECTION B: 3D HYPERREALISTIC CHARMS & CUSTOM CHARM CREATOR (Mobile Tab: charms) -->
       <div id="section-charms" class="space-y-3">
-        <!-- 3D Realistic Charms Studio -->
-        <div class="bg-brand-dark/80 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
-          <div class="flex items-center justify-between">
+        <div class="bg-brand-dark/85 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-1">
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-goldLight">Charms 3D Realistas</span>
-            <span class="text-[10px] text-gray-400">Arrastra en la uña</span>
+            <label class="px-2.5 py-1 rounded-xl bg-gradient-to-r from-brand-pink to-brand-purple text-white text-[10px] font-extrabold cursor-pointer shadow hover:brightness-110 transition flex items-center gap-1">
+              <span>+ Subir / Foto Mi Charm</span>
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCustomCharmUpload(event)">
+            </label>
           </div>
 
-          <!-- Realistic Vector Charm Buttons (No Emojis) -->
-          <div class="grid grid-cols-4 gap-1.5" id="charmsCatalogGrid">
-            <!-- Populated by JS with SVG previews -->
+          <!-- Charm Categories Filter -->
+          <div class="flex gap-1 overflow-x-auto pb-1 text-[10px] font-bold" id="charmCategoryTabs">
+            <button onclick="selectCharmCategory('coquette')" data-ccat="coquette" class="charm-cat-btn px-2 py-1 rounded-lg bg-brand-pink text-white whitespace-nowrap">Coquette & Lazos</button>
+            <button onclick="selectCharmCategory('jewelry')" data-ccat="jewelry" class="charm-cat-btn px-2 py-1 rounded-lg bg-brand-card text-gray-400 whitespace-nowrap">Cristales & Joyería</button>
+            <button onclick="selectCharmCategory('kawaii')" data-ccat="kawaii" class="charm-cat-btn px-2 py-1 rounded-lg bg-brand-card text-gray-400 whitespace-nowrap">Kawaii & Pop 3D</button>
+            <button onclick="selectCharmCategory('dark')" data-ccat="dark" class="charm-cat-btn px-2 py-1 rounded-lg bg-brand-card text-gray-400 whitespace-nowrap">Dark, Y2K & Fandom</button>
+            <button onclick="selectCharmCategory('custom')" data-ccat="custom" class="charm-cat-btn px-2 py-1 rounded-lg bg-brand-card text-brand-mintLight whitespace-nowrap">Mis Charms (<span id="customCharmCount">0</span>)</button>
           </div>
 
-          <!-- Active Charm Transform Controls -->
+          <!-- Charms Grid (Rendered with Realistic 3D Vector Previews) -->
+          <div class="grid grid-cols-4 gap-1.5 max-h-48 overflow-y-auto pr-0.5" id="charmsCatalogGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Active Charm Transform Inspector -->
           <div id="selectedCharmInspector" class="pt-2 border-t border-white/10 space-y-2">
-            <div class="flex items-center justify-between">
-              <span id="selectedCharmName" class="text-[11px] font-bold text-brand-mint">Ningún charm seleccionado</span>
-              <div class="flex items-center gap-1">
-                <button onclick="duplicateSelectedCharm()" class="px-2 py-1 rounded-lg bg-brand-card hover:bg-white/10 text-[10px] font-bold text-gray-200" title="Duplicar charm">
-                  Duplicar
+            <div class="flex items-center justify-between gap-1">
+              <span id="selectedCharmName" class="text-[11px] font-bold text-brand-mintLight truncate">Toca un charm para añadir</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="bringSelectedCharmFront()" class="px-1.5 py-1 rounded-lg bg-brand-card hover:bg-white/10 text-[10px] font-bold text-gray-200" title="Traer al frente">
+                  Frente
                 </button>
-                <button onclick="deleteSelectedCharm()" class="px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-[10px] font-bold text-red-300" title="Eliminar charm">
+                <button onclick="duplicateSelectedCharm()" class="px-1.5 py-1 rounded-lg bg-brand-card hover:bg-white/10 text-[10px] font-bold text-gray-200" title="Duplicar">
+                  Copiar
+                </button>
+                <button onclick="deleteSelectedCharm()" class="px-1.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-[10px] font-bold text-red-300" title="Eliminar">
                   Borrar
                 </button>
               </div>
@@ -439,7 +463,7 @@
                   <span>Tamaño</span>
                   <span id="charmScaleVal">100%</span>
                 </div>
-                <input type="range" id="charmScaleSlider" min="0.4" max="2.4" step="0.05" value="1" class="w-full" oninput="updateActiveCharmProps()">
+                <input type="range" id="charmScaleSlider" min="0.35" max="2.5" step="0.05" value="1" class="w-full" oninput="updateActiveCharmProps()">
               </div>
               <div>
                 <div class="flex justify-between text-[10px] text-gray-400 mb-0.5">
@@ -451,24 +475,92 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Photo Color & Texture Scanner -->
-        <div class="bg-brand-dark/80 p-2.5 rounded-2xl border border-white/10 space-y-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-mint block">Escáner de Color desde Foto</span>
-          <p class="text-[10px] text-gray-400">Extrae la paleta de cualquier foto de referencia o esmalte.</p>
-          <div class="grid grid-cols-2 gap-1.5">
-            <label class="py-2 px-2 rounded-xl bg-brand-card hover:bg-white/10 text-white text-[11px] font-bold text-center cursor-pointer border border-white/10">
-              Subir Foto
-              <input type="file" accept="image/*" class="hidden" onchange="scanColorsFromFile(event)">
-            </label>
-            <button onclick="openCameraModal('scanner')" class="py-2 px-2 rounded-xl bg-brand-mint/20 hover:bg-brand-mint/30 text-brand-mint text-[11px] font-bold border border-brand-mint/30">
-              Cámara Color
+      <!-- SECTION C: PROJECTS & HD EXPORT (Visible in Mobile Tab 4 & Desktop Bottom) -->
+      <div id="section-export" class="space-y-2.5">
+        <div class="bg-brand-dark/85 p-2.5 rounded-2xl border border-white/10 space-y-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300 block">Proyectos & Exportación HD</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="openProjectsModal()" class="py-2.5 px-3 rounded-xl bg-brand-card hover:bg-white/10 text-white text-xs font-bold border border-white/10 flex items-center justify-center gap-1.5">
+              <span>Mis Proyectos</span>
+            </button>
+            <button onclick="openExportModal()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-brand-gold to-brand-goldLight text-brand-dark text-xs font-extrabold flex items-center justify-center gap-1.5 shadow">
+              <span>Exportar PNG</span>
             </button>
           </div>
         </div>
       </div>
 
     </aside>
+  </div>
+
+  <!-- MODAL: PREPARE CUSTOM REAL CHARM (CROP + AUTO BACKGROUND REMOVAL + 3D SHADOW) -->
+  <div id="customCharmModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-brand-surface border border-white/15 rounded-3xl max-w-lg w-full p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-white">Preparar Mi Charm Real</h3>
+          <p class="text-[11px] text-gray-400">Centra tu charm, quita el fondo automáticamente y añade sombra 3D.</p>
+        </div>
+        <button onclick="closeModal('customCharmModal')" class="w-8 h-8 rounded-full bg-brand-card text-gray-300 hover:text-white flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Interactive Crop & Cutout Preview -->
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <div class="checkerboard rounded-2xl border border-white/15 p-2 flex items-center justify-center relative shrink-0">
+          <canvas id="customCharmPreviewCanvas" width="220" height="220" class="rounded-xl touch-none cursor-move"></canvas>
+          <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/70 text-[10px] text-gray-200 px-2 py-0.5 rounded-full pointer-events-none">
+            Arrastra para centrar
+          </span>
+        </div>
+
+        <div class="flex-1 w-full space-y-2.5">
+          <div>
+            <label class="text-[10px] font-bold uppercase text-gray-400 block mb-1">Nombre del Charm</label>
+            <input id="customCharmNameInput" type="text" value="Mi Charm Real" class="w-full px-3 py-1.5 rounded-xl bg-brand-dark border border-white/15 text-xs text-white focus:outline-none focus:border-brand-pink">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] text-gray-300 mb-0.5">
+              <span>Zoom / Encuadre</span>
+              <span id="ccZoomVal" class="font-bold text-brand-pink">100%</span>
+            </div>
+            <input type="range" id="ccZoomSlider" min="0.4" max="3.0" step="0.05" value="1" class="w-full" oninput="renderCustomCharmEditor()">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] text-gray-300 mb-0.5">
+              <span>Quitar Fondo Automático</span>
+              <span id="ccBgTolVal" class="font-bold text-brand-mintLight">35%</span>
+            </div>
+            <input type="range" id="ccBgTolSlider" min="0" max="100" step="2" value="35" class="w-full" oninput="renderCustomCharmEditor()">
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-[11px] text-gray-300">Forma recorte:</span>
+            <div class="flex gap-1">
+              <button onclick="setCustomCharmCropShape('circle')" id="ccShape-circle" class="px-2.5 py-1 rounded-lg bg-brand-pink text-white text-[10px] font-bold">Círculo</button>
+              <button onclick="setCustomCharmCropShape('square')" id="ccShape-square" class="px-2.5 py-1 rounded-lg bg-brand-card text-gray-300 text-[10px] font-bold">Libre</button>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-gray-200 cursor-pointer pt-0.5">
+            <input type="checkbox" id="ccShadowCheck" checked onchange="renderCustomCharmEditor()" class="accent-brand-pink w-4 h-4">
+            <span>Añadir sombra 3D realista sobre la uña</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeModal('customCharmModal')" class="py-2.5 rounded-xl bg-brand-card text-gray-300 text-xs font-bold">
+          Cancelar
+        </button>
+        <button onclick="saveCustomCharmToLibrary()" class="py-2.5 rounded-xl bg-gradient-to-r from-brand-pink to-brand-purple text-white text-xs font-extrabold shadow-lg hover:brightness-110">
+          Guardar en Mi Colección
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: LIVE CAMERA -->
@@ -494,7 +586,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="font-display font-bold text-lg text-white">Mis Proyectos Guardados</h2>
-          <p class="text-xs text-gray-400">Guarda, duplica o retoma tus sets de press-on nails en cualquier momento.</p>
+          <p class="text-xs text-gray-400">Guarda, duplica o retoma tus sets de press-on nails.</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="createNewProject()" class="px-3 py-1.5 rounded-xl bg-brand-pink text-white text-xs font-bold">+ Nuevo Set</button>
@@ -513,7 +605,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="font-display font-bold text-lg text-white">Exportar Diseño HD</h2>
-          <p class="text-xs text-gray-400">Descarga tu set en PNG de alta resolución para redes o clientas.</p>
+          <p class="text-xs text-gray-400">Descarga o comparte tu set en PNG de alta resolución.</p>
         </div>
         <button onclick="closeModal('exportModal')" class="w-8 h-8 rounded-full bg-brand-card text-gray-300 hover:text-white flex items-center justify-center font-bold">✕</button>
       </div>
@@ -544,7 +636,7 @@
 
   <script>
     // =========================================================
-    // 1. CONSTANTS, PALETTES & 3D VECTOR CHARM DEFINITIONS
+    // 1. CONSTANTS, PALETTES & EXTENSIVE 3D CHARM CATALOG
     // =========================================================
     const FINGERS = [
       { idx: 0, name: 'Pulgar', scale: 0.88 },
@@ -555,28 +647,67 @@
     ];
 
     const PALETTES = {
-      neon: ['#FF2A85', '#FF006E', '#34D399', '#00F5D4', '#FBBF24', '#FFBE0B', '#FB5607', '#8338EC', '#3A86FF', '#FF5400', '#06D6A0', '#EF476F', '#FFFFFF', '#111115'],
+      neon: ['#FF2A85', '#FF006E', '#10B981', '#00F5D4', '#F59E0B', '#FBBF24', '#FB5607', '#8B5CF6', '#3A86FF', '#FF5400', '#06D6A0', '#EF476F', '#FFFFFF', '#111115'],
       coquette: ['#FFD6E0', '#FAD2E1', '#FDE2E4', '#FFF0F5', '#E88D9E', '#FFCCD5', '#E2ECE9', '#BEE1E6', '#DFE7FD', '#F8EDEB', '#FFF1E6', '#FFEF9F', '#D8E2DC', '#CDB4DB'],
       nude: ['#F5EBE0', '#E3D5CA', '#D5BDAF', '#EDEDE9', '#DDB892', '#B08968', '#9C6644', '#7F5539', '#E6CCB2', '#EDE0D4', '#C6AC8F', '#EAE0D5', '#F3D5B5', '#BC8A5F'],
       dark: ['#0B090A', '#161A1D', '#2B2D42', '#4A4E69', '#5A189A', '#3C096C', '#240046', '#660708', '#A4161A', '#BA181B', '#1B4332', '#081C15', '#3D405B', '#D4AF37'],
       metal: ['#FBBF24', '#F59E0B', '#D4AF37', '#FCE38A', '#E5E7EB', '#9CA3AF', '#D1D5DB', '#E88D9E', '#E0BFB8', '#72EFDD', '#64DFDF', '#B5179E', '#F72585', '#38BDF8'],
-      scanned: ['#FF2A85', '#34D399', '#FBBF24', '#E88D9E', '#8338EC', '#FFFFFF', '#111115']
+      scanned: ['#FF2A85', '#10B981', '#F59E0B', '#8B5CF6', '#E88D9E', '#FFFFFF', '#111115']
     };
 
-    const CHARM_TYPES = [
-      { id: 'pearl', name: 'Perla Nacarada' },
-      { id: 'diamond', name: 'Cristal Diamante' },
-      { id: 'bow', name: 'Moño Coquette 3D' },
-      { id: 'chromeHeart', name: 'Corazón Cromado' },
-      { id: 'goldStar', name: 'Estrella Metálica' },
-      { id: 'gummyBear', name: 'Osito Gominola' },
-      { id: 'dewDrop', name: 'Gota Gel 3D' },
-      { id: 'goldChain', name: 'Balines Dorados' }
-    ];
+    const CHARM_CATALOG = {
+      coquette: [
+        { id: 'pinkBow', name: 'Moño Satinado' },
+        { id: 'diamondBow', name: 'Moño Cristal' },
+        { id: 'lacePearlBow', name: 'Moño Perlas' },
+        { id: 'roundPearl', name: 'Perla Nacarada' },
+        { id: 'teardropPearl', name: 'Media Perla' },
+        { id: 'pearlChain', name: 'Cadena Perlas' },
+        { id: 'goldCameo', name: 'Cameo Vintage' },
+        { id: 'ribbonHeart', name: 'Corazón Lazo' }
+      ],
+      jewelry: [
+        { id: 'teardropDiamond', name: 'Gota Cristal' },
+        { id: 'heartCrystal', name: 'Cristal Corazón' },
+        { id: 'baguetteGem', name: 'Baguette Gema' },
+        { id: 'polarStar', name: 'Estrella Polar' },
+        { id: 'crescentMoon', name: 'Luna Metálica' },
+        { id: 'celestialSun', name: 'Sol Celestial' },
+        { id: 'baroqueFrame', name: 'Marco Barroco' },
+        { id: 'nailPiercing', name: 'Piercing Aro' },
+        { id: 'goldCaviar', name: 'Balines Oro' },
+        { id: 'silverCaviar', name: 'Balines Plata' }
+      ],
+      kawaii: [
+        { id: 'gummyBear', name: 'Osito Gominola' },
+        { id: 'chromeHeart', name: 'Corazón Cromo' },
+        { id: 'jellyHeart', name: 'Corazón Jelly' },
+        { id: 'monarchButterfly', name: 'Mariposa 3D' },
+        { id: 'sakuraFlower', name: 'Flor Sakura' },
+        { id: 'glossyCherries', name: 'Cerezas 3D' },
+        { id: 'strawberry3d', name: 'Fresita 3D' },
+        { id: 'iceDewDrop', name: 'Gota Hielo 3D' },
+        { id: 'fluffyCloud', name: 'Nube 3D' }
+      ],
+      dark: [
+        { id: 'gothicCross', name: 'Cruz Gótica' },
+        { id: 'metallicSpider', name: 'Araña 3D' },
+        { id: 'silverSkull', name: 'Calavera Plata' },
+        { id: 'evilEye', name: 'Ojo Místico' },
+        { id: 'chromeFlame', name: 'Llama Cromo' },
+        { id: 'metalBolt', name: 'Rayo Metálico' },
+        { id: 'saturnPlanet', name: 'Saturno Cristal' },
+        { id: 'musicNote', name: 'Nota Musical' }
+      ]
+    };
 
     const TIP_W = 360;
     const TIP_H = 680;
-    const STORAGE_KEY = 'aclaws_studios_projects_v2';
+    const STORAGE_KEY = 'aclaws_studios_projects_v3';
+    const CUSTOM_CHARMS_KEY = 'aclaws_studios_custom_charms_v1';
+
+    // Cache for loaded custom charm images
+    const customCharmImageCache = {};
 
     // =========================================================
     // 2. APPLICATION STATE
@@ -585,17 +716,18 @@
       projectId: 'proj_' + Date.now(),
       projectTitle: 'Set Fantasía Pop',
       viewMode: 'single',      // 'single' | 'set' | 'tryon'
-      mobileTab: 'tools',      // 'tools' | 'colors' | 'charms'
-      activeNail: 2,           // 0..4 (Middle finger default)
-      tool: 'brush',           // 'brush' | 'airbrush' | 'gel3d' | 'fill' | 'eraser' | 'moveCharm'
-      layer: 'art',            // 'base' | 'art'
+      mobileTab: 'tools',      // 'tools' | 'colors' | 'charms' | 'export'
+      charmCategory: 'coquette',
+      activeNail: 2,
+      tool: 'brush',
+      layer: 'art',
       color: '#FF2A85',
       brushSize: 6,
       brushOpacity: 1.0,
       symmetry: false,
       paletteCategory: 'neon',
+      customCharms: [],        // Array of { id, name, dataUrl, shadow }
       nails: [],
-      // Try-on hand photo state
       handImage: null,
       tryOnTips: [
         { x: 0.18, y: 0.62, scale: 0.85, angle: -26 },
@@ -606,6 +738,29 @@
       ]
     };
 
+    function loadCustomCharmsFromStorage() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CUSTOM_CHARMS_KEY) || '[]');
+        state.customCharms = saved;
+        saved.forEach(cc => {
+          const img = new Image();
+          img.onload = () => {
+            customCharmImageCache[cc.id] = img;
+            renderAllStages();
+          };
+          img.src = cc.dataUrl;
+        });
+      } catch (e) {
+        state.customCharms = [];
+      }
+      updateCustomCharmCounter();
+    }
+
+    function updateCustomCharmCounter() {
+      const el = document.getElementById('customCharmCount');
+      if (el) el.textContent = state.customCharms.length;
+    }
+
     function createEmptyNail(idx) {
       const makeCanvas = () => {
         const c = document.createElement('canvas');
@@ -615,7 +770,7 @@
       };
       const base = makeCanvas();
       const art = makeCanvas();
-      const starterColors = ['#FF2A85', '#FDE2E4', '#FF2A85', '#34D399', '#FF2A85'];
+      const starterColors = ['#FF2A85', '#FDE2E4', '#FF2A85', '#10B981', '#FF2A85'];
       const bctx = base.getContext('2d');
       bctx.fillStyle = starterColors[idx] || '#FF2A85';
       bctx.fillRect(0, 0, TIP_W, TIP_H);
@@ -627,7 +782,7 @@
         effect: idx === 3 ? 'chrome' : 'glossy',
         catEyeAngle: 45,
         layers: { base, art },
-        charms: [],           // Array of { uid, type, x, y, scale, angle, color }
+        charms: [],
         selectedCharmUid: null,
         history: [],
         redoStack: []
@@ -639,7 +794,7 @@
     }
 
     // =========================================================
-    // 3. REALISTIC 3D VECTOR CHARM RENDERER (CANVAS & SVG)
+    // 3. HYPERREALISTIC 3D VECTOR & CUSTOM PHOTO CHARM RENDERER
     // =========================================================
     function drawRealistic3DCharm(ctx, charm, isSelected = false) {
       ctx.save();
@@ -647,246 +802,29 @@
       ctx.rotate((charm.angle * Math.PI) / 180);
       ctx.scale(charm.scale, charm.scale);
 
-      // Ambient drop shadow on the nail surface
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-      ctx.shadowBlur = 10;
-      ctx.shadowOffsetX = 3;
-      ctx.shadowOffsetY = 5;
+      // Ambient contact shadow on the nail surface
+      if (charm.shadow !== false) {
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
+        ctx.shadowBlur = 11;
+        ctx.shadowOffsetX = 3;
+        ctx.shadowOffsetY = 5;
+      }
 
-      const t = charm.type;
-
-      if (t === 'pearl') {
-        const r = 24;
-        const grad = ctx.createRadialGradient(-r * 0.35, -r * 0.35, 2, 0, 0, r);
-        grad.addColorStop(0, '#FFFFFF');
-        grad.addColorStop(0.35, '#FFF5F8');
-        grad.addColorStop(0.75, '#E2C6D4');
-        grad.addColorStop(1, '#9E7B8F');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Crisp specular highlight
-        ctx.shadowColor = 'transparent';
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
-        ctx.beginPath();
-        ctx.ellipse(-r * 0.35, -r * 0.35, 6, 3.5, -Math.PI / 4, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (t === 'diamond') {
-        const r = 26;
-        // Outer crystal facets
-        const grad = ctx.createLinearGradient(-r, -r, r, r);
-        grad.addColorStop(0, '#FFFFFF');
-        grad.addColorStop(0.3, '#BAE6FD');
-        grad.addColorStop(0.6, '#F472B6');
-        grad.addColorStop(1, '#38BDF8');
-        ctx.fillStyle = grad;
-
-        ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-          const a = (i * Math.PI) / 4;
-          const px = Math.cos(a) * r;
-          const py = Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
+      // Custom User Photo Charm
+      if (charm.isCustom) {
+        const img = customCharmImageCache[charm.type];
+        if (img) {
+          ctx.drawImage(img, -36, -36, 72, 72);
+        } else if (charm.dataUrl) {
+          const tempImg = new Image();
+          tempImg.onload = () => {
+            customCharmImageCache[charm.type] = tempImg;
+            renderAllStages();
+          };
+          tempImg.src = charm.dataUrl;
         }
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.shadowColor = 'transparent';
-        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Inner table octagon + facet lines
-        const ir = r * 0.52;
-        ctx.beginPath();
-        for (let i = 0; i < 8; i++) {
-          const a = (i * Math.PI) / 4;
-          const px = Math.cos(a) * ir;
-          const py = Math.sin(a) * ir;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-          ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-          ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-
-        // Bright glints
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(-7, -7, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (t === 'bow') {
-        // 3D Coquette Ribbon Bow
-        const grad = ctx.createLinearGradient(-34, -20, 34, 24);
-        grad.addColorStop(0, '#FFB3D1');
-        grad.addColorStop(0.5, '#FF2A85');
-        grad.addColorStop(1, '#9D174D');
-        ctx.fillStyle = grad;
-
-        // Left & right ribbons
-        ctx.beginPath();
-        ctx.moveTo(-6, 6);
-        ctx.lineTo(-22, 28);
-        ctx.lineTo(-10, 26);
-        ctx.lineTo(-2, 8);
-        ctx.moveTo(6, 6);
-        ctx.lineTo(22, 28);
-        ctx.lineTo(10, 26);
-        ctx.lineTo(2, 8);
-        ctx.fill();
-
-        // Left loop
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(-24, -24, -38, -6, -34, 8);
-        ctx.bezierCurveTo(-30, 20, -12, 12, 0, 2);
-        ctx.fill();
-
-        // Right loop
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(24, -24, 38, -6, 34, 8);
-        ctx.bezierCurveTo(30, 20, 12, 12, 0, 2);
-        ctx.fill();
-
-        // Center knot
-        ctx.shadowColor = 'transparent';
-        ctx.fillStyle = '#FFE4E6';
-        ctx.beginPath();
-        ctx.roundRect(-7, -7, 14, 15, 5);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.7)';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-      } else if (t === 'chromeHeart') {
-        // Metallic Mirror Heart
-        const grad = ctx.createLinearGradient(-24, -22, 24, 24);
-        grad.addColorStop(0, '#FFFFFF');
-        grad.addColorStop(0.28, '#E5E7EB');
-        grad.addColorStop(0.52, '#6B7280');
-        grad.addColorStop(0.75, '#F9FAFB');
-        grad.addColorStop(1, '#374151');
-        ctx.fillStyle = grad;
-
-        ctx.beginPath();
-        ctx.moveTo(0, 22);
-        ctx.bezierCurveTo(-32, 2, -30, -24, -12, -24);
-        ctx.bezierCurveTo(-4, -24, 0, -16, 0, -12);
-        ctx.bezierCurveTo(0, -16, 4, -24, 12, -24);
-        ctx.bezierCurveTo(30, -24, 32, 2, 0, 22);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.shadowColor = 'transparent';
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      } else if (t === 'goldStar') {
-        // 3D Beveled Gold Star
-        const grad = ctx.createLinearGradient(-26, -26, 26, 26);
-        grad.addColorStop(0, '#FEF08A');
-        grad.addColorStop(0.45, '#FBBF24');
-        grad.addColorStop(0.85, '#B45309');
-        grad.addColorStop(1, '#FDE047');
-        ctx.fillStyle = grad;
-
-        ctx.beginPath();
-        const spikes = 5;
-        const outerR = 26;
-        const innerR = 11;
-        for (let i = 0; i < spikes * 2; i++) {
-          const r = i % 2 === 0 ? outerR : innerR;
-          const a = (i * Math.PI) / spikes - Math.PI / 2;
-          const px = Math.cos(a) * r;
-          const py = Math.sin(a) * r;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.shadowColor = 'transparent';
-        ctx.strokeStyle = '#FFFBEB';
-        ctx.lineWidth = 1.3;
-        ctx.stroke();
-      } else if (t === 'gummyBear') {
-        // Translucent 3D Jelly Gummy Bear
-        const baseCol = charm.color || '#FF2A85';
-        ctx.globalAlpha = 0.85;
-        ctx.fillStyle = baseCol;
-
-        // Ears
-        ctx.beginPath();
-        ctx.arc(-11, -22, 6, 0, Math.PI * 2);
-        ctx.arc(11, -22, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Head
-        ctx.beginPath();
-        ctx.arc(0, -13, 13, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Torso
-        ctx.beginPath();
-        ctx.ellipse(0, 8, 15, 17, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Arms & Legs
-        ctx.beginPath();
-        ctx.arc(-15, 2, 5.5, 0, Math.PI * 2);
-        ctx.arc(15, 2, 5.5, 0, Math.PI * 2);
-        ctx.arc(-9, 24, 6, 0, Math.PI * 2);
-        ctx.arc(9, 24, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Glossy jelly highlights
-        ctx.shadowColor = 'transparent';
-        ctx.globalAlpha = 0.85;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.ellipse(-5, -16, 3.5, 2, -0.4, 0, Math.PI * 2);
-        ctx.ellipse(-6, 5, 3, 6, -0.2, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (t === 'dewDrop') {
-        // Clear 3D Water / Builder Gel Droplet
-        const grad = ctx.createRadialGradient(-6, -8, 2, 0, 0, 22);
-        grad.addColorStop(0, 'rgba(255,255,255,0.85)');
-        grad.addColorStop(0.45, 'rgba(255,255,255,0.18)');
-        grad.addColorStop(0.85, 'rgba(255,255,255,0.45)');
-        grad.addColorStop(1, 'rgba(15,23,42,0.35)');
-        ctx.fillStyle = grad;
-
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 16, 22, 0.15, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.shadowColor = 'transparent';
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.ellipse(-5, -8, 4.5, 2.5, -0.5, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (t === 'goldChain') {
-        // Cluster of 3D Gold Caviar Beads
-        const offsets = [
-          { x: -16, y: 0, r: 6 },
-          { x: -5, y: -3, r: 7 },
-          { x: 6, y: -3, r: 7 },
-          { x: 17, y: 0, r: 6 },
-          { x: 0, y: 7, r: 6.5 }
-        ];
-        offsets.forEach(b => {
-          const g = ctx.createRadialGradient(b.x - 2, b.y - 2, 1, b.x, b.y, b.r);
-          g.addColorStop(0, '#FEF9C3');
-          g.addColorStop(0.5, '#F59E0B');
-          g.addColorStop(1, '#78350F');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
+      } else {
+        renderBuiltIn3DVectorCharm(ctx, charm);
       }
 
       // Selection Ring when active
@@ -896,7 +834,7 @@
         ctx.lineWidth = 2;
         ctx.setLineDash([5, 4]);
         ctx.beginPath();
-        ctx.arc(0, 0, 34, 0, Math.PI * 2);
+        ctx.arc(0, 0, 38, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
       }
@@ -904,17 +842,708 @@
       ctx.restore();
     }
 
-    function getCharmPreviewDataURL(type) {
+    function renderBuiltIn3DVectorCharm(ctx, charm) {
+      const t = charm.type;
+
+      // --- COQUETTE & LAZOS ---
+      if (t === 'pinkBow' || t === 'diamondBow' || t === 'lacePearlBow') {
+        const grad = ctx.createLinearGradient(-34, -22, 34, 24);
+        if (t === 'diamondBow') {
+          grad.addColorStop(0, '#FFFFFF');
+          grad.addColorStop(0.4, '#BAE6FD');
+          grad.addColorStop(0.75, '#F472B6');
+          grad.addColorStop(1, '#E0F2FE');
+        } else if (t === 'lacePearlBow') {
+          grad.addColorStop(0, '#FFF5F7');
+          grad.addColorStop(0.5, '#FBCFE8');
+          grad.addColorStop(1, '#DB2777');
+        } else {
+          grad.addColorStop(0, '#FFB3D1');
+          grad.addColorStop(0.5, '#FF2A85');
+          grad.addColorStop(1, '#831843');
+        }
+        ctx.fillStyle = grad;
+
+        // Tails
+        ctx.beginPath();
+        ctx.moveTo(-6, 5); ctx.lineTo(-22, 29); ctx.lineTo(-10, 27); ctx.lineTo(-2, 8);
+        ctx.moveTo(6, 5); ctx.lineTo(22, 29); ctx.lineTo(10, 27); ctx.lineTo(2, 8);
+        ctx.fill();
+
+        // Loops
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-24, -25, -39, -6, -34, 9);
+        ctx.bezierCurveTo(-29, 21, -12, 12, 0, 2);
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(24, -25, 39, -6, 34, 9);
+        ctx.bezierCurveTo(29, 21, 12, 12, 0, 2);
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Center gem or pearl knot
+        if (t === 'lacePearlBow' || t === 'diamondBow') {
+          const pg = ctx.createRadialGradient(-3, -3, 1, 0, 0, 8);
+          pg.addColorStop(0, '#FFFFFF');
+          pg.addColorStop(0.6, '#FDE68A');
+          pg.addColorStop(1, '#B45309');
+          ctx.fillStyle = pg;
+          ctx.beginPath();
+          ctx.arc(0, 1, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#FFE4E6';
+          ctx.beginPath();
+          ctx.roundRect(-7, -6, 14, 14, 5);
+          ctx.fill();
+        }
+      } else if (t === 'roundPearl') {
+        const r = 23;
+        const grad = ctx.createRadialGradient(-8, -8, 2, 0, 0, r);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.35, '#FFF5F8');
+        grad.addColorStop(0.75, '#E2C6D4');
+        grad.addColorStop(1, '#836375');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.beginPath();
+        ctx.ellipse(-8, -8, 6, 3.5, -0.7, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'teardropPearl') {
+        const grad = ctx.createRadialGradient(-5, -6, 2, 0, 4, 26);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.45, '#FDF2F8');
+        grad.addColorStop(0.85, '#D8B4C6');
+        grad.addColorStop(1, '#704E61');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -25);
+        ctx.bezierCurveTo(20, -2, 20, 24, 0, 24);
+        ctx.bezierCurveTo(-20, 24, -20, -2, 0, -25);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(-5, -4, 4, 7, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'pearlChain') {
+        const pts = [
+          { x: -26, y: -6, r: 5 }, { x: -17, y: 2, r: 6 }, { x: -6, y: 6, r: 7 },
+          { x: 6, y: 6, r: 7 }, { x: 17, y: 2, r: 6 }, { x: 26, y: -6, r: 5 }
+        ];
+        pts.forEach(p => {
+          const g = ctx.createRadialGradient(p.x - 2, p.y - 2, 1, p.x, p.y, p.r);
+          g.addColorStop(0, '#FFFFFF');
+          g.addColorStop(0.6, '#F3E8EE');
+          g.addColorStop(1, '#8C6D7E');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (t === 'goldCameo') {
+        // Gold ornate oval frame
+        const fg = ctx.createLinearGradient(-22, -28, 22, 28);
+        fg.addColorStop(0, '#FEF08A'); fg.addColorStop(0.5, '#D97706'); fg.addColorStop(1, '#78350F');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 22, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        // Pink porcelain center
+        ctx.fillStyle = '#F472B6';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 15, 21, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // White relief silhouette
+        ctx.fillStyle = '#FFF1F2';
+        ctx.beginPath();
+        ctx.arc(0, -5, 6, 0, Math.PI * 2);
+        ctx.ellipse(0, 9, 8, 7, 0, Math.PI, 0);
+        ctx.fill();
+      } else if (t === 'ribbonHeart') {
+        const g = ctx.createLinearGradient(-22, -20, 22, 22);
+        g.addColorStop(0, '#FBCFE8'); g.addColorStop(0.5, '#EC4899'); g.addColorStop(1, '#831843');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 21);
+        ctx.bezierCurveTo(-28, 2, -26, -22, -10, -22);
+        ctx.bezierCurveTo(-3, -22, 0, -14, 0, -11);
+        ctx.bezierCurveTo(0, -14, 3, -22, 10, -22);
+        ctx.bezierCurveTo(26, -22, 28, 2, 0, 21);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#FBBF24';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+      // --- CRISTALES & JOYERÍA ---
+      } else if (t === 'teardropDiamond') {
+        const g = ctx.createLinearGradient(-18, -26, 18, 26);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.35, '#BAE6FD');
+        g.addColorStop(0.7, '#E879F9'); g.addColorStop(1, '#0284C7');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, -28);
+        ctx.lineTo(18, 4);
+        ctx.quadraticCurveTo(18, 26, 0, 26);
+        ctx.quadraticCurveTo(-18, 26, -18, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -16); ctx.lineTo(9, 4); ctx.lineTo(0, 17); ctx.lineTo(-9, 4); ctx.closePath();
+        ctx.stroke();
+      } else if (t === 'heartCrystal') {
+        const g = ctx.createLinearGradient(-22, -20, 22, 22);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.3, '#F9A8D4');
+        g.addColorStop(0.65, '#38BDF8'); g.addColorStop(1, '#FFFFFF');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 22);
+        ctx.lineTo(-22, -4);
+        ctx.lineTo(-12, -20);
+        ctx.lineTo(0, -11);
+        ctx.lineTo(12, -20);
+        ctx.lineTo(22, -4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-11, -4); ctx.lineTo(0, 11); ctx.lineTo(11, -4); ctx.lineTo(0, -7); ctx.closePath();
+        ctx.stroke();
+      } else if (t === 'baguetteGem') {
+        const g = ctx.createLinearGradient(-14, -24, 14, 24);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.45, '#A7F3D0'); g.addColorStop(1, '#059669');
+        ctx.fillStyle = g;
+        ctx.fillRect(-14, -24, 28, 48);
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#FBBF24';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(-14, -24, 28, 48);
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-8, -16, 16, 32);
+      } else if (t === 'polarStar') {
+        const g = ctx.createLinearGradient(-24, -24, 24, 24);
+        g.addColorStop(0, '#FEF9C3'); g.addColorStop(0.5, '#FBBF24'); g.addColorStop(1, '#92400E');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, -28); ctx.quadraticCurveTo(4, -4, 26, 0);
+        ctx.quadraticCurveTo(4, 4, 0, 28); ctx.quadraticCurveTo(-4, 4, -26, 0);
+        ctx.quadraticCurveTo(-4, -4, 0, -28);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 0, 4, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'crescentMoon') {
+        const g = ctx.createLinearGradient(-20, -24, 20, 24);
+        g.addColorStop(0, '#FEF08A'); g.addColorStop(0.5, '#F59E0B'); g.addColorStop(1, '#78350F');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(4, 0, 24, 0.75, Math.PI * 2 - 0.75);
+        ctx.bezierCurveTo(8, -14, 8, 14, 21, 16);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#FFFBEB';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      } else if (t === 'celestialSun') {
+        const g = ctx.createRadialGradient(-4, -4, 2, 0, 0, 24);
+        g.addColorStop(0, '#FEF9C3'); g.addColorStop(0.6, '#F59E0B'); g.addColorStop(1, '#92400E');
+        ctx.fillStyle = g;
+        for (let i = 0; i < 12; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 6);
+          ctx.beginPath();
+          ctx.moveTo(-3, -13); ctx.lineTo(0, -26); ctx.lineTo(3, -13);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 13, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'baroqueFrame') {
+        const g = ctx.createLinearGradient(-24, -28, 24, 28);
+        g.addColorStop(0, '#FEF08A'); g.addColorStop(0.5, '#D97706'); g.addColorStop(1, '#78350F');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.roundRect(-18, -24, 36, 48, 14);
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = g;
+        [[-18, -24], [18, -24], [-18, 24], [18, 24], [0, -27], [0, 27]].forEach(([x, y]) => {
+          ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (t === 'nailPiercing') {
+        ctx.strokeStyle = '#E5E7EB';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(0, 6, 15, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        const g = ctx.createRadialGradient(-2, -12, 1, 0, -10, 8);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#FF2A85');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, -10, 7, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'goldCaviar' || t === 'silverCaviar') {
+        const beads = [
+          { x: -15, y: 2, r: 5.5 }, { x: -5, y: -4, r: 7 }, { x: 6, y: -4, r: 7 },
+          { x: 16, y: 2, r: 5.5 }, { x: 0, y: 7, r: 6.5 }
+        ];
+        beads.forEach(b => {
+          const g = ctx.createRadialGradient(b.x - 2, b.y - 2, 1, b.x, b.y, b.r);
+          if (t === 'goldCaviar') {
+            g.addColorStop(0, '#FEF9C3'); g.addColorStop(0.5, '#F59E0B'); g.addColorStop(1, '#78350F');
+          } else {
+            g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.5, '#9CA3AF'); g.addColorStop(1, '#374151');
+          }
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+      // --- KAWAII & POP 3D ---
+      } else if (t === 'gummyBear') {
+        ctx.globalAlpha = 0.88;
+        ctx.fillStyle = charm.color || '#FF2A85';
+        ctx.beginPath();
+        ctx.arc(-11, -22, 6, 0, Math.PI * 2); ctx.arc(11, -22, 6, 0, Math.PI * 2);
+        ctx.arc(0, -13, 13, 0, Math.PI * 2);
+        ctx.ellipse(0, 8, 15, 17, 0, 0, Math.PI * 2);
+        ctx.arc(-15, 2, 5.5, 0, Math.PI * 2); ctx.arc(15, 2, 5.5, 0, Math.PI * 2);
+        ctx.arc(-9, 24, 6, 0, Math.PI * 2); ctx.arc(9, 24, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(-5, -16, 3.5, 2, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(-6, 5, 3, 6, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'chromeHeart' || t === 'jellyHeart') {
+        const g = ctx.createLinearGradient(-24, -22, 24, 24);
+        if (t === 'chromeHeart') {
+          g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.3, '#E5E7EB');
+          g.addColorStop(0.55, '#6B7280'); g.addColorStop(0.8, '#F9FAFB'); g.addColorStop(1, '#374151');
+        } else {
+          ctx.globalAlpha = 0.84;
+          g.addColorStop(0, '#FBCFE8'); g.addColorStop(0.5, charm.color || '#FF2A85'); g.addColorStop(1, '#831843');
+        }
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 22);
+        ctx.bezierCurveTo(-32, 2, -30, -24, -12, -24);
+        ctx.bezierCurveTo(-4, -24, 0, -16, 0, -12);
+        ctx.bezierCurveTo(0, -16, 4, -24, 12, -24);
+        ctx.bezierCurveTo(30, -24, 32, 2, 0, 22);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      } else if (t === 'monarchButterfly') {
+        const g = ctx.createLinearGradient(-28, -22, 28, 22);
+        g.addColorStop(0, '#FDE68A'); g.addColorStop(0.45, '#F97316'); g.addColorStop(1, '#7C2D12');
+        ctx.fillStyle = g;
+        // Upper wings
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.bezierCurveTo(-22, -28, -36, -12, -26, 4); ctx.closePath();
+        ctx.moveTo(0, 0); ctx.bezierCurveTo(22, -28, 36, -12, 26, 4); ctx.closePath();
+        // Lower wings
+        ctx.moveTo(0, 2); ctx.bezierCurveTo(-24, 6, -22, 26, -6, 18); ctx.closePath();
+        ctx.moveTo(0, 2); ctx.bezierCurveTo(24, 6, 22, 26, 6, 18); ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#111115';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#111115';
+        ctx.beginPath(); ctx.ellipse(0, 2, 2.5, 13, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (t === 'sakuraFlower') {
+        for (let i = 0; i < 5; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / 5);
+          const pg = ctx.createLinearGradient(0, 0, 0, -26);
+          pg.addColorStop(0, '#FF2A85'); pg.addColorStop(0.5, '#FBCFE8'); pg.addColorStop(1, '#FFFFFF');
+          ctx.fillStyle = pg;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(-12, -10, -10, -25, 0, -22);
+          ctx.bezierCurveTo(10, -25, 12, -10, 0, 0);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FBBF24';
+        ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+      } else if (t === 'glossyCherries') {
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(-10, 8); ctx.quadraticCurveTo(-4, -14, 6, -24);
+        ctx.moveTo(12, 10); ctx.quadraticCurveTo(10, -10, 6, -24);
+        ctx.stroke();
+        [[-11, 10], [12, 12]].forEach(([cx, cy]) => {
+          const cg = ctx.createRadialGradient(cx - 3, cy - 3, 1, cx, cy, 11);
+          cg.addColorStop(0, '#FCA5A5'); cg.addColorStop(0.4, '#DC2626'); cg.addColorStop(1, '#7F1D1D');
+          ctx.fillStyle = cg;
+          ctx.beginPath(); ctx.arc(cx, cy, 10.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(cx - 3.5, cy - 3.5, 2.5, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (t === 'strawberry3d') {
+        const sg = ctx.createRadialGradient(-5, -4, 2, 0, 4, 24);
+        sg.addColorStop(0, '#FDA4AF'); sg.addColorStop(0.45, '#E11D48'); sg.addColorStop(1, '#881337');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.moveTo(-18, -10); ctx.bezierCurveTo(-20, 8, -6, 24, 0, 25);
+        ctx.bezierCurveTo(6, 24, 20, 8, 18, -10); ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        // Leaves
+        ctx.fillStyle = '#10B981';
+        ctx.beginPath();
+        ctx.moveTo(0, -16); ctx.lineTo(-16, -8); ctx.lineTo(-6, -6); ctx.lineTo(0, -2);
+        ctx.lineTo(6, -6); ctx.lineTo(16, -8); ctx.closePath();
+        ctx.fill();
+        // Seeds
+        ctx.fillStyle = '#FDE047';
+        [[-7, 0], [0, 3], [7, 0], [-5, 10], [5, 10], [0, 17]].forEach(([sx, sy]) => {
+          ctx.beginPath(); ctx.ellipse(sx, sy, 1.3, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (t === 'iceDewDrop') {
+        const dg = ctx.createRadialGradient(-6, -8, 2, 0, 0, 22);
+        dg.addColorStop(0, 'rgba(255,255,255,0.88)');
+        dg.addColorStop(0.45, 'rgba(186,230,253,0.22)');
+        dg.addColorStop(0.85, 'rgba(255,255,255,0.48)');
+        dg.addColorStop(1, 'rgba(15,23,42,0.38)');
+        ctx.fillStyle = dg;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 16, 22, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.ellipse(-5, -8, 4.5, 2.5, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'fluffyCloud') {
+        const cg = ctx.createLinearGradient(0, -16, 0, 16);
+        cg.addColorStop(0, '#FFFFFF'); cg.addColorStop(1, '#CBD5E1');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(-14, 4, 10, 0, Math.PI * 2);
+        ctx.arc(-4, -5, 13, 0, Math.PI * 2);
+        ctx.arc(10, -2, 11, 0, Math.PI * 2);
+        ctx.arc(18, 6, 8, 0, Math.PI * 2);
+        ctx.roundRect(-16, 2, 36, 12, 6);
+        ctx.fill();
+
+      // --- DARK, Y2K & FANDOM ---
+      } else if (t === 'gothicCross') {
+        const g = ctx.createLinearGradient(-18, -26, 18, 26);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.45, '#9CA3AF'); g.addColorStop(1, '#1F2937');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(-4, -28); ctx.lineTo(4, -28); ctx.lineTo(3, -8);
+        ctx.lineTo(18, -9); ctx.lineTo(18, -1); ctx.lineTo(3, -2);
+        ctx.lineTo(4, 28); ctx.lineTo(-4, 28); ctx.lineTo(-3, -2);
+        ctx.lineTo(-18, -1); ctx.lineTo(-18, -9); ctx.lineTo(-3, -8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FF2A85';
+        ctx.beginPath(); ctx.arc(0, -5, 3.5, 0, Math.PI * 2); ctx.fill();
+      } else if (t === 'metallicSpider') {
+        ctx.strokeStyle = '#D1D5DB';
+        ctx.lineWidth = 2;
+        [[-1, -1], [-1, -0.3], [-1, 0.4], [-1, 1], [1, -1], [1, -0.3], [1, 0.4], [1, 1]].forEach(([dir, row]) => {
+          ctx.beginPath();
+          ctx.moveTo(0, row * 4);
+          ctx.lineTo(dir * 16, row * 8 - 4);
+          ctx.lineTo(dir * 22, row * 12 + 6);
+          ctx.stroke();
+        });
+        const bg = ctx.createRadialGradient(-3, 2, 1, 0, 5, 11);
+        bg.addColorStop(0, '#F3F4F6'); bg.addColorStop(0.5, '#4B5563'); bg.addColorStop(1, '#111827');
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.arc(0, 6, 9, 0, Math.PI * 2); ctx.arc(0, -6, 5.5, 0, Math.PI * 2); ctx.fill();
+      } else if (t === 'silverSkull') {
+        const g = ctx.createLinearGradient(-16, -20, 16, 20);
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.6, '#9CA3AF'); g.addColorStop(1, '#374151');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, -4, 16, Math.PI, 0);
+        ctx.lineTo(14, 8); ctx.lineTo(9, 18); ctx.lineTo(-9, 18); ctx.lineTo(-14, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#111115';
+        ctx.beginPath(); ctx.arc(-6, -1, 4, 0, Math.PI * 2); ctx.arc(6, -1, 4, 0, Math.PI * 2); ctx.fill();
+      } else if (t === 'evilEye') {
+        ctx.fillStyle = '#1D4ED8';
+        ctx.beginPath();
+        ctx.moveTo(-26, 0); ctx.quadraticCurveTo(0, -20, 26, 0); ctx.quadraticCurveTo(0, 20, -26, 0);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.arc(0, 0, 3.5, 0, Math.PI * 2); ctx.fill();
+      } else if (t === 'chromeFlame') {
+        const g = ctx.createLinearGradient(0, -26, 0, 24);
+        g.addColorStop(0, '#FEF08A'); g.addColorStop(0.45, '#FF2A85'); g.addColorStop(1, '#6D28D9');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, -26);
+        ctx.bezierCurveTo(16, -10, 22, 6, 12, 22);
+        ctx.quadraticCurveTo(0, 26, -12, 22);
+        ctx.bezierCurveTo(-22, 6, -14, -8, -4, -14);
+        ctx.quadraticCurveTo(-2, -20, 0, -26);
+        ctx.fill();
+      } else if (t === 'metalBolt') {
+        const g = ctx.createLinearGradient(-14, -26, 14, 26);
+        g.addColorStop(0, '#FEF08A'); g.addColorStop(0.5, '#F59E0B'); g.addColorStop(1, '#B45309');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(4, -26); ctx.lineTo(-14, 2); ctx.lineTo(-1, 2);
+        ctx.lineTo(-6, 26); ctx.lineTo(15, -3); ctx.lineTo(2, -3);
+        ctx.closePath();
+        ctx.fill();
+      } else if (t === 'saturnPlanet') {
+        const pg = ctx.createRadialGradient(-4, -4, 2, 0, 0, 13);
+        pg.addColorStop(0, '#FBCFE8'); pg.addColorStop(0.6, '#EC4899'); pg.addColorStop(1, '#831843');
+        ctx.fillStyle = pg;
+        ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#FBBF24';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 26, 7, -0.35, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (t === 'musicNote') {
+        const g = ctx.createLinearGradient(-16, -24, 16, 24);
+        g.addColorStop(0, '#FEF08A'); g.addColorStop(0.6, '#F59E0B'); g.addColorStop(1, '#78350F');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(-8, 15, 7, 5.5, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(10, 11, 7, 5.5, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-3, -18, 3.5, 33);
+        ctx.fillRect(15, -22, 3.5, 33);
+        ctx.beginPath();
+        ctx.moveTo(-3, -18); ctx.lineTo(18.5, -23); ctx.lineTo(18.5, -16); ctx.lineTo(-3, -11);
+        ctx.fill();
+      }
+    }
+
+    function getCharmPreviewDataURL(item) {
       const c = document.createElement('canvas');
       c.width = 76;
       c.height = 76;
       const ctx = c.getContext('2d');
-      drawRealistic3DCharm(ctx, { type, x: 38, y: 38, scale: 0.92, angle: 0, color: '#FF2A85' }, false);
+      drawRealistic3DCharm(ctx, {
+        type: item.id,
+        isCustom: !!item.isCustom,
+        dataUrl: item.dataUrl || null,
+        shadow: item.shadow !== false,
+        x: 38,
+        y: 38,
+        scale: 0.9,
+        angle: 0,
+        color: '#FF2A85'
+      }, false);
       return c.toDataURL();
     }
 
     // =========================================================
-    // 4. NAIL TIP GEOMETRY & COMPOSITE RENDERER
+    // 4. CUSTOM PHOTO CHARM EDITOR (CROP + AUTO BG REMOVAL)
+    // =========================================================
+    let rawCustomCharmImg = null;
+    let ccOffset = { x: 0, y: 0 };
+    let ccCropShape = 'circle';
+    let ccDragging = false;
+    let ccDragStart = { x: 0, y: 0 };
+
+    function handleCustomCharmUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          rawCustomCharmImg = img;
+          ccOffset = { x: 0, y: 0 };
+          document.getElementById('ccZoomSlider').value = 1;
+          document.getElementById('ccBgTolSlider').value = 35;
+          document.getElementById('ccZoomVal').textContent = '100%';
+          document.getElementById('ccBgTolVal').textContent = '35%';
+          document.getElementById('customCharmNameInput').value = `Mi Charm #${state.customCharms.length + 1}`;
+          document.getElementById('customCharmModal').classList.remove('hidden');
+          renderCustomCharmEditor();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function setCustomCharmCropShape(shape) {
+      ccCropShape = shape;
+      document.getElementById('ccShape-circle').className = `px-2.5 py-1 rounded-lg text-[10px] font-bold ${
+        shape === 'circle' ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-300'
+      }`;
+      document.getElementById('ccShape-square').className = `px-2.5 py-1 rounded-lg text-[10px] font-bold ${
+        shape === 'square' ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-300'
+      }`;
+      renderCustomCharmEditor();
+    }
+
+    const ccCanvas = document.getElementById('customCharmPreviewCanvas');
+    ccCanvas.addEventListener('pointerdown', (e) => {
+      ccDragging = true;
+      ccCanvas.setPointerCapture(e.pointerId);
+      ccDragStart = { x: e.clientX - ccOffset.x, y: e.clientY - ccOffset.y };
+    });
+    ccCanvas.addEventListener('pointermove', (e) => {
+      if (!ccDragging) return;
+      ccOffset.x = e.clientX - ccDragStart.x;
+      ccOffset.y = e.clientY - ccDragStart.y;
+      renderCustomCharmEditor();
+    });
+    ccCanvas.addEventListener('pointerup', () => { ccDragging = false; });
+    ccCanvas.addEventListener('pointercancel', () => { ccDragging = false; });
+
+    function renderCustomCharmEditor() {
+      if (!rawCustomCharmImg) return;
+      const zoom = parseFloat(document.getElementById('ccZoomSlider').value);
+      const tol = parseInt(document.getElementById('ccBgTolSlider').value, 10);
+      const useShadow = document.getElementById('ccShadowCheck').checked;
+      document.getElementById('ccZoomVal').textContent = `${Math.round(zoom * 100)}%`;
+      document.getElementById('ccBgTolVal').textContent = `${tol}%`;
+
+      const size = 220;
+      const ctx = ccCanvas.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+
+      // Draw cropped image onto temporary buffer
+      const buf = document.createElement('canvas');
+      buf.width = size;
+      buf.height = size;
+      const bctx = buf.getContext('2d');
+
+      if (ccCropShape === 'circle') {
+        bctx.beginPath();
+        bctx.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2);
+        bctx.clip();
+      }
+
+      const baseScale = Math.max(size / rawCustomCharmImg.width, size / rawCustomCharmImg.height) * zoom;
+      const dw = rawCustomCharmImg.width * baseScale;
+      const dh = rawCustomCharmImg.height * baseScale;
+      const dx = (size - dw) / 2 + ccOffset.x;
+      const dy = (size - dh) / 2 + ccOffset.y;
+      bctx.drawImage(rawCustomCharmImg, dx, dy, dw, dh);
+
+      // Smart Background Removal based on corner reference color + tolerance
+      if (tol > 0) {
+        const imgData = bctx.getImageData(0, 0, size, size);
+        const d = imgData.data;
+        // Sample average color of the 4 corners
+        const corners = [
+          0,
+          (size - 1) * 4,
+          ((size - 1) * size) * 4,
+          ((size * size) - 1) * 4
+        ];
+        let br = 0, bg = 0, bb = 0, validCorners = 0;
+        corners.forEach(idx => {
+          if (d[idx + 3] > 200) {
+            br += d[idx]; bg += d[idx + 1]; bb += d[idx + 2];
+            validCorners++;
+          }
+        });
+        if (validCorners === 0) {
+          br = 255; bg = 255; bb = 255; validCorners = 1;
+        }
+        br /= validCorners; bg /= validCorners; bb /= validCorners;
+
+        const maxDist = (tol / 100) * 260;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] === 0) continue;
+          const dist = Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb);
+          if (dist < maxDist) {
+            d[i + 3] = 0;
+          } else if (dist < maxDist + 18) {
+            d[i + 3] = Math.round(((dist - maxDist) / 18) * 255);
+          }
+        }
+        bctx.putImageData(imgData, 0, 0);
+      }
+
+      // Render final preview with optional 3D shadow
+      ctx.save();
+      if (useShadow) {
+        ctx.shadowColor = 'rgba(0,0,0,0.6)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetX = 4;
+        ctx.shadowOffsetY = 6;
+      }
+      ctx.drawImage(buf, 0, 0);
+      ctx.restore();
+
+      ccCanvas._processedBuffer = buf;
+    }
+
+    function saveCustomCharmToLibrary() {
+      if (!ccCanvas._processedBuffer) return;
+      const name = document.getElementById('customCharmNameInput').value.trim() || 'Mi Charm Real';
+      const useShadow = document.getElementById('ccShadowCheck').checked;
+      const dataUrl = ccCanvas._processedBuffer.toDataURL('image/png');
+      const id = 'custom_ch_' + Date.now();
+
+      const newEntry = { id, name, dataUrl, shadow: useShadow, isCustom: true };
+      state.customCharms.unshift(newEntry);
+      try {
+        localStorage.setItem(CUSTOM_CHARMS_KEY, JSON.stringify(state.customCharms.slice(0, 30)));
+      } catch (e) {}
+
+      const img = new Image();
+      img.onload = () => {
+        customCharmImageCache[id] = img;
+        updateCustomCharmCounter();
+        selectCharmCategory('custom');
+        addCharmToActiveNail(newEntry);
+        closeModal('customCharmModal');
+        showToast(`"${name}" guardado en Mis Charms`);
+      };
+      img.src = dataUrl;
+    }
+
+    // =========================================================
+    // 5. NAIL GEOMETRY & COMPOSITE RENDERER
     // =========================================================
     function getLengthFactor(len) {
       return { S: 0.62, M: 0.76, L: 0.90, XL: 1.0 }[len] || 0.90;
@@ -957,7 +1586,6 @@
         ctx.lineTo(w - padX, baseSideY);
         ctx.bezierCurveTo(w - padX, botY + 10, padX, botY + 10, padX, baseSideY);
       } else {
-        // Almond
         ctx.moveTo(cx, topY);
         ctx.bezierCurveTo(cx + nailW * 0.44, topY + nailH * 0.16, w - padX, topY + nailH * 0.52, w - padX, baseSideY);
         ctx.bezierCurveTo(w - padX, botY + 10, padX, botY + 10, padX, baseSideY);
@@ -975,15 +1603,12 @@
       targetCtx.save();
       targetCtx.clip();
 
-      // Base layer
       if (nail.effect === 'jelly') targetCtx.globalAlpha = 0.78;
       targetCtx.drawImage(nail.layers.base, 0, 0, w, h);
       targetCtx.globalAlpha = 1.0;
 
-      // Art & Gel 3D layer
       targetCtx.drawImage(nail.layers.art, 0, 0, w, h);
 
-      // Surface finish shaders
       if (nail.effect === 'chrome') {
         const g = targetCtx.createLinearGradient(0, 0, w, h);
         g.addColorStop(0, 'rgba(255,255,255,0.68)');
@@ -1019,7 +1644,6 @@
         }
       }
 
-      // Top coat highlight (except Velvet Matte)
       if (nail.effect !== 'matte') {
         const gloss = targetCtx.createLinearGradient(w * 0.22, 0, w * 0.52, 0);
         gloss.addColorStop(0, 'rgba(255,255,255,0)');
@@ -1029,7 +1653,7 @@
         targetCtx.fillRect(w * 0.22, h * 0.08, w * 0.24, h * 0.82);
       }
 
-      // Render 3D Vector Charms scaled proportionally to target canvas
+      // Render 3D Vector & Custom Photo Charms
       const sx = w / TIP_W;
       const sy = h / TIP_H;
       targetCtx.save();
@@ -1039,7 +1663,6 @@
       });
       targetCtx.restore();
 
-      // Symmetry line guide
       if (showSymmetry && state.symmetry) {
         targetCtx.strokeStyle = 'rgba(52, 211, 153, 0.75)';
         targetCtx.setLineDash([5, 5]);
@@ -1051,9 +1674,8 @@
         targetCtx.setLineDash([]);
       }
 
-      targetCtx.restore(); // Unclip
+      targetCtx.restore();
 
-      // Crisp tip outline
       traceTipPath(targetCtx, nail.shape, nail.length, w, h);
       targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
       targetCtx.lineWidth = 2;
@@ -1063,7 +1685,7 @@
     }
 
     // =========================================================
-    // 5. UNDO / REDO SNAPSHOTS
+    // 6. UNDO / REDO SNAPSHOTS
     // =========================================================
     function pushHistory(nail) {
       nail.history.push({
@@ -1122,9 +1744,9 @@
     }
 
     // =========================================================
-    // 6. POINTER INTERACTION (DRAWING + DRAGGING 3D CHARMS)
+    // 7. POINTER INTERACTION (DRAWING + DRAGGING 3D CHARMS)
     // =========================================================
-    let activePointerMode = null; // 'draw' | 'dragCharm'
+    let activePointerMode = null;
     let lastDrawPt = null;
     let draggingCharm = null;
     let charmDragOffset = { x: 0, y: 0 };
@@ -1132,7 +1754,7 @@
     function hitTestCharm(nail, pt) {
       for (let i = nail.charms.length - 1; i >= 0; i--) {
         const ch = nail.charms[i];
-        const hitRadius = 36 * ch.scale;
+        const hitRadius = 38 * ch.scale;
         if (Math.hypot(pt.x - ch.x, pt.y - ch.y) <= hitRadius) {
           return ch;
         }
@@ -1207,7 +1829,6 @@
     }
 
     function beginNailPointer(nail, pt) {
-      // 1. Always check if user grabbed an existing 3D Charm (or is in moveCharm mode)
       const hit = hitTestCharm(nail, pt);
       if (hit) {
         pushHistory(nail);
@@ -1227,7 +1848,6 @@
         return;
       }
 
-      // 2. Fill bucket tool
       if (state.tool === 'fill') {
         pushHistory(nail);
         const ctx = nail.layers[state.layer].getContext('2d');
@@ -1241,7 +1861,6 @@
         return;
       }
 
-      // 3. Freehand drawing stroke
       pushHistory(nail);
       activePointerMode = 'draw';
       lastDrawPt = pt;
@@ -1251,8 +1870,8 @@
 
     function moveNailPointer(nail, pt) {
       if (activePointerMode === 'dragCharm' && draggingCharm) {
-        draggingCharm.x = Math.max(40, Math.min(TIP_W - 40, pt.x - charmDragOffset.x));
-        draggingCharm.y = Math.max(40, Math.min(TIP_H - 30, pt.y - charmDragOffset.y));
+        draggingCharm.x = Math.max(36, Math.min(TIP_W - 36, pt.x - charmDragOffset.x));
+        draggingCharm.y = Math.max(36, Math.min(TIP_H - 28, pt.y - charmDragOffset.y));
         renderAllStages();
       } else if (activePointerMode === 'draw' && lastDrawPt) {
         paintSegment(nail, lastDrawPt, pt);
@@ -1271,7 +1890,7 @@
     }
 
     // =========================================================
-    // 7. STAGE 1 (SINGLE NAIL) & STAGE 2 (SET 5 NAILS) SIZING
+    // 8. STAGE 1 (SINGLE NAIL) & STAGE 2 (SET 5 NAILS) SIZING
     // =========================================================
     const singleCanvas = document.getElementById('singleCanvas');
     const singleCtx = singleCanvas.getContext('2d');
@@ -1279,8 +1898,8 @@
     function resizeSingleStage() {
       const stage = document.getElementById('stage-single');
       if (!stage || stage.classList.contains('hidden')) return;
-      const availH = Math.max(200, stage.clientHeight - 20);
-      const availW = Math.max(120, stage.clientWidth - 24);
+      const availH = Math.max(190, stage.clientHeight - 16);
+      const availW = Math.max(120, stage.clientWidth - 20);
       const ratio = TIP_W / TIP_H;
       let h = availH;
       let w = h * ratio;
@@ -1320,7 +1939,6 @@
       });
     }
 
-    // Build & Dynamically Scale all 5 Nails so all 5 fit simultaneously in view
     function buildSetStageDOM() {
       const row = document.getElementById('setNailsRow');
       row.innerHTML = '';
@@ -1373,15 +1991,14 @@
     function resizeSetStage() {
       const wrapper = document.getElementById('setRowWrapper');
       if (!wrapper || document.getElementById('stage-set').classList.contains('hidden')) return;
-      const availW = Math.max(280, wrapper.clientWidth - 16);
-      const availH = Math.max(150, wrapper.clientHeight - 28);
+      const availW = Math.max(260, wrapper.clientWidth - 12);
+      const availH = Math.max(140, wrapper.clientHeight - 26);
 
-      // Fit all 5 cards side-by-side inside availW with zero horizontal overflow
-      const gapTotal = availW < 450 ? 24 : 60;
-      const paddingTotal = availW < 450 ? 45 : 85;
+      const gapTotal = availW < 450 ? 20 : 56;
+      const paddingTotal = availW < 450 ? 40 : 80;
       const maxCardW = Math.floor((availW - gapTotal - paddingTotal) / 5);
       const ratio = TIP_W / TIP_H;
-      let baseW = Math.min(145, Math.max(46, maxCardW));
+      let baseW = Math.min(145, Math.max(42, maxCardW));
       let baseH = Math.round(baseW / ratio);
 
       if (baseH > availH) {
@@ -1392,8 +2009,8 @@
       FINGERS.forEach((f, idx) => {
         const c = document.getElementById(`set-canvas-${idx}`);
         if (!c) return;
-        c.width = Math.max(40, Math.round(baseW * (0.9 + f.scale * 0.1)));
-        c.height = Math.max(76, Math.round(baseH * f.scale));
+        c.width = Math.max(38, Math.round(baseW * (0.9 + f.scale * 0.1)));
+        c.height = Math.max(72, Math.round(baseH * f.scale));
       });
 
       renderSetStage();
@@ -1416,7 +2033,7 @@
     }
 
     // =========================================================
-    // 8. STAGE 3: VIRTUAL TRY-ON (HAND PHOTO OVERLAY)
+    // 9. STAGE 3: VIRTUAL TRY-ON (HAND PHOTO OVERLAY)
     // =========================================================
     const tryOnCanvas = document.getElementById('tryOnCanvas');
     const tryOnCtx = tryOnCanvas.getContext('2d');
@@ -1565,34 +2182,80 @@
     tryOnCanvas.addEventListener('pointercancel', () => { draggingTryOnTip = -1; });
 
     // =========================================================
-    // 9. CHARMS CATALOG & INSPECTOR CONTROLS
+    // 10. CHARM CATALOG & INSPECTOR CONTROLS
     // =========================================================
-    function buildCharmsCatalog() {
+    function selectCharmCategory(cat) {
+      state.charmCategory = cat;
+      document.querySelectorAll('.charm-cat-btn').forEach(b => {
+        b.className = `charm-cat-btn px-2 py-1 rounded-lg whitespace-nowrap ${
+          b.dataset.ccat === cat ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-400'
+        }`;
+      });
+      renderCharmsCatalogGrid();
+    }
+
+    function renderCharmsCatalogGrid() {
       const grid = document.getElementById('charmsCatalogGrid');
       grid.innerHTML = '';
-      CHARM_TYPES.forEach(item => {
+
+      const items = state.charmCategory === 'custom'
+        ? state.customCharms
+        : (CHARM_CATALOG[state.charmCategory] || CHARM_CATALOG.coquette);
+
+      if (!items.length && state.charmCategory === 'custom') {
+        grid.innerHTML = `<div class="col-span-4 text-center py-4 text-[11px] text-gray-400">
+          Toca <b>"+ Subir / Foto Mi Charm"</b> arriba para agregar fotos de tus propios charms reales.
+        </div>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const wrap = document.createElement('div');
+        wrap.className = 'relative group';
+
         const btn = document.createElement('button');
-        btn.className = 'p-1.5 rounded-xl bg-brand-card hover:bg-brand-pink/20 border border-white/10 flex flex-col items-center gap-1 transition';
+        btn.className = 'w-full p-1.5 rounded-xl bg-brand-card hover:bg-brand-pink/20 border border-white/10 flex flex-col items-center gap-1 transition';
         btn.title = item.name;
-        const imgUrl = getCharmPreviewDataURL(item.id);
+        const imgUrl = getCharmPreviewDataURL(item);
         btn.innerHTML = `
           <img src="${imgUrl}" alt="${item.name}" class="w-9 h-9 object-contain pointer-events-none" />
-          <span class="text-[9px] font-bold text-gray-200 truncate w-full text-center">${item.name.split(' ')[0]}</span>
+          <span class="text-[9px] font-bold text-gray-200 truncate w-full text-center">${item.name}</span>
         `;
-        btn.onclick = () => add3DCharmToNail(item.id, item.name);
-        grid.appendChild(btn);
+        btn.onclick = () => addCharmToActiveNail(item);
+        wrap.appendChild(btn);
+
+        // Allow deleting custom charms from personal library
+        if (item.isCustom) {
+          const del = document.createElement('button');
+          del.textContent = '×';
+          del.title = 'Eliminar de mi colección';
+          del.className = 'absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center opacity-85 hover:opacity-100';
+          del.onclick = (e) => {
+            e.stopPropagation();
+            state.customCharms = state.customCharms.filter(c => c.id !== item.id);
+            localStorage.setItem(CUSTOM_CHARMS_KEY, JSON.stringify(state.customCharms));
+            updateCustomCharmCounter();
+            renderCharmsCatalogGrid();
+          };
+          wrap.appendChild(del);
+        }
+
+        grid.appendChild(wrap);
       });
     }
 
-    function add3DCharmToNail(type, name) {
+    function addCharmToActiveNail(item) {
       const nail = state.nails[state.activeNail];
       pushHistory(nail);
       const uid = 'ch_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-      const offset = (nail.charms.length % 4) * 18 - 27;
+      const offset = (nail.charms.length % 5) * 16 - 32;
       nail.charms.push({
         uid,
-        type,
-        name,
+        type: item.id,
+        name: item.name,
+        isCustom: !!item.isCustom,
+        dataUrl: item.dataUrl || null,
+        shadow: item.shadow !== false,
         x: TIP_W / 2 + offset,
         y: TIP_H * 0.56 + offset,
         scale: 1.0,
@@ -1603,7 +2266,7 @@
       syncCharmInspector();
       renderAllStages();
       scheduleAutoSave();
-      showToast(`${name} añadido (arrástralo en la uña)`);
+      showToast(`${item.name} añadido (arrástralo en la uña)`);
     }
 
     function getSelectedCharm() {
@@ -1617,15 +2280,14 @@
       const sSlider = document.getElementById('charmScaleSlider');
       const rSlider = document.getElementById('charmRotSlider');
       if (!ch) {
-        label.textContent = 'Ningún charm seleccionado';
+        label.textContent = 'Toca un charm para añadir';
         sSlider.value = 1;
         rSlider.value = 0;
         document.getElementById('charmScaleVal').textContent = '100%';
         document.getElementById('charmRotVal').textContent = '0°';
         return;
       }
-      const meta = CHARM_TYPES.find(t => t.id === ch.type);
-      label.textContent = meta ? meta.name : 'Charm 3D';
+      label.textContent = ch.name || 'Charm 3D';
       sSlider.value = ch.scale;
       rSlider.value = ch.angle;
       document.getElementById('charmScaleVal').textContent = `${Math.round(ch.scale * 100)}%`;
@@ -1643,6 +2305,16 @@
       scheduleAutoSave();
     }
 
+    function bringSelectedCharmFront() {
+      const nail = state.nails[state.activeNail];
+      const idx = nail.charms.findIndex(c => c.uid === nail.selectedCharmUid);
+      if (idx < 0) return;
+      const [item] = nail.charms.splice(idx, 1);
+      nail.charms.push(item);
+      renderAllStages();
+      scheduleAutoSave();
+    }
+
     function duplicateSelectedCharm() {
       const nail = state.nails[state.activeNail];
       const ch = getSelectedCharm();
@@ -1651,8 +2323,8 @@
       const copy = {
         ...ch,
         uid: 'ch_' + Date.now(),
-        x: Math.min(TIP_W - 50, ch.x + 26),
-        y: Math.min(TIP_H - 40, ch.y + 26)
+        x: Math.min(TIP_W - 45, ch.x + 26),
+        y: Math.min(TIP_H - 35, ch.y + 26)
       };
       nail.charms.push(copy);
       nail.selectedCharmUid = copy.uid;
@@ -1673,7 +2345,7 @@
     }
 
     // =========================================================
-    // 10. PHOTO COLOR SCANNER & LIVE CAMERA
+    // 11. LIVE CAMERA & COLOR SCANNER
     // =========================================================
     let cameraStream = null;
     let cameraPurpose = 'hand';
@@ -1767,12 +2439,12 @@
         selectPaletteCategory('scanned');
         setActiveColor(topColors[0]);
         if (window.innerWidth < 1024) setMobileTab('colors');
-        showToast(`${topColors.length} colores extraídos de la foto`);
+        showToast(`${topColors.length} colores extraídos`);
       }
     }
 
     // =========================================================
-    // 11. NAVIGATION, RESPONSIVE TABS & CONTROLS SYNC
+    // 12. NAVIGATION, RESPONSIVE TABS & CONTROLS SYNC
     // =========================================================
     function buildTopFingerBar() {
       const bar = document.getElementById('topFingerBar');
@@ -1803,7 +2475,7 @@
         const btn = document.getElementById(`nav-${m}`);
         const stg = document.getElementById(`stage-${m}`);
         const isAct = m === mode;
-        btn.className = `px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+        btn.className = `px-2 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition ${
           isAct ? 'bg-brand-pink text-white shadow' : 'text-gray-400 hover:text-white'
         }`;
         stg.classList.toggle('hidden', !isAct);
@@ -1815,10 +2487,10 @@
 
     function setMobileTab(tab) {
       state.mobileTab = tab;
-      ['tools', 'colors', 'charms'].forEach(t => {
+      ['tools', 'colors', 'charms', 'export'].forEach(t => {
         const b = document.getElementById(`mobtab-${t}`);
         if (b) {
-          b.className = `py-2 rounded-xl text-xs font-bold transition ${
+          b.className = `py-1.5 px-1 rounded-xl text-[10px] sm:text-xs font-bold transition truncate ${
             t === tab ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-400'
           }`;
         }
@@ -1829,17 +2501,20 @@
       const rSide = document.getElementById('rightSidebarWrapper');
       const sColors = document.getElementById('section-colors');
       const sCharms = document.getElementById('section-charms');
+      const sExport = document.getElementById('section-export');
 
       if (isDesktop) {
         pTools.classList.remove('hidden');
         rSide.classList.remove('hidden');
         sColors.classList.remove('hidden');
         sCharms.classList.remove('hidden');
+        sExport.classList.remove('hidden');
       } else {
         pTools.classList.toggle('hidden', tab !== 'tools');
         rSide.classList.toggle('hidden', tab === 'tools');
         sColors.classList.toggle('hidden', tab !== 'colors');
         sCharms.classList.toggle('hidden', tab !== 'charms');
+        sExport.classList.toggle('hidden', tab !== 'export');
       }
     }
 
@@ -1938,7 +2613,7 @@
       state.tool = tool;
       document.querySelectorAll('.tool-btn').forEach(b => {
         const isAct = b.dataset.tool === tool;
-        b.className = `tool-btn p-2 rounded-xl text-[11px] font-bold flex flex-col items-center gap-0.5 ${
+        b.className = `tool-btn p-2 rounded-xl text-[11px] font-bold ${
           isAct ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-300'
         }`;
       });
@@ -1979,7 +2654,7 @@
       document.getElementById('freeColorPicker').value = hex;
       document.getElementById('currentHexLabel').textContent = hex.toUpperCase();
       const ch = getSelectedCharm();
-      if (ch && ch.type === 'gummyBear') {
+      if (ch && (ch.type === 'gummyBear' || ch.type === 'jellyHeart')) {
         ch.color = hex;
         renderAllStages();
       }
@@ -2010,7 +2685,7 @@
     }
 
     // =========================================================
-    // 12. LOCALSTORAGE PROJECTS PERSISTENCE
+    // 13. LOCALSTORAGE PROJECTS PERSISTENCE
     // =========================================================
     let saveTimer = null;
 
@@ -2165,7 +2840,7 @@
     }
 
     // =========================================================
-    // 13. HD PNG EXPORT & SHARE
+    // 14. HD PNG EXPORT & SHARE
     // =========================================================
     let exportFormat = 'card';
     let exportedDataUrl = '';
@@ -2297,7 +2972,7 @@
     }
 
     // =========================================================
-    // 14. MODALS, TOASTS & INITIAL BOOT
+    // 15. MODALS, TOASTS & BOOT
     // =========================================================
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
@@ -2319,9 +2994,10 @@
     });
 
     window.addEventListener('load', () => {
+      loadCustomCharmsFromStorage();
       buildTopFingerBar();
       buildSetStageDOM();
-      buildCharmsCatalog();
+      selectCharmCategory('coquette');
       selectPaletteCategory('neon');
       syncControlsToNail();
       syncCharmInspector();
