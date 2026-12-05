@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Claws Studios | Digital Press-On Nail Art Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: {
+              pink: '#FF2A85',
+              rose: '#E88D9E',
+              blush: '#FFF0F5',
+              mint: '#4FFFB0',
+              mintDark: '#10B981',
+              gold: '#F5C451',
+              goldDark: '#C99324',
+              black: '#111115',
+              surface: '#1A1A22',
+              card: '#23232E',
+            }
+          },
+          boxShadow: {
+            'pop': '0 10px 30px -5px rgba(255, 42, 133, 0.25)',
+            'mint': '0 8px 24px -4px rgba(79, 255, 176, 0.3)',
+            'gold': '0 8px 24px -4px rgba(245, 196, 81, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #111115;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      user-select: none;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1A1A22;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #363646;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF2A85;
+    }
+    .bg-studio-grid {
+      background-color: #15151C;
+      background-image: 
+        radial-gradient(rgba(255, 42, 133, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(79, 255, 176, 0.1) 1px, #15151C 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .checkerboard {
+      background-image: linear-gradient(45deg, #252530 25%, transparent 25%),
+                        linear-gradient(-45deg, #252530 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #252530 75%),
+                        linear-gradient(-45deg, transparent 75%, #252530 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #FCE38A 0%, #F5C451 50%, #C99324 100%);
+    }
+    .pink-mint-gradient {
+      background: linear-gradient(135deg, #FF2A85 0%, #FF6CAB 50%, #4FFFB0 100%);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: #2D2D3A;
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FF2A85;
+      border: 2px solid #FFF;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 42, 133, 0.6);
+    }
+    .sparkle-anim {
+      animation: pulseSparkle 2.5s infinite ease-in-out;
+    }
+    @keyframes pulseSparkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.18) rotate(12deg); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+  <!-- TOP HEADER -->
+  <header class="bg-brand-surface/95 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-40">
+    <!-- Brand Logo & Monogram -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl gold-gradient p-[2px] shadow-gold flex-shrink-0">
+        <div class="w-full h-full bg-brand-black rounded-[14px] flex items-center justify-center relative overflow-hidden">
+          <span class="font-serif italic font-bold text-lg sm:text-xl bg-gradient-to-tr from-brand-gold via-yellow-200 to-brand-pink bg-clip-text text-transparent tracking-tighter">AC</span>
+          <svg class="w-3.5 h-3.5 text-brand-mint absolute top-1 right-1 sparkle-anim" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <h1 class="font-display font-bold text-base sm:text-xl tracking-wide bg-gradient-to-r from-white via-pink-200 to-brand-mint bg-clip-text text-transparent">
+            A Claws Studios
+          </h1>
+          <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-pink/20 text-brand-pink border border-brand-pink/30">
+            Pro Sketch Lab
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="projectTitleInput" type="text" value="Set Fantasía Pop ✨" 
+            class="bg-transparent text-xs text-gray-300 hover:text-white focus:text-brand-mint focus:outline-none border-b border-transparent focus:border-brand-mint transition w-36 sm:w-48 truncate"
+            title="Haz clic para renombrar tu set" />
+          <span id="saveStatusBadge" class="text-[10px] text-brand-mint flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-mint animate-pulse"></span> Listo
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Mode Switcher -->
+    <div class="flex items-center bg-brand-black/90 p-1 rounded-2xl border border-white/10 shadow-inner">
+      <button onclick="setViewMode('single')" id="mode-single" class="mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition bg-brand-pink text-white shadow-pop">
+        <span>💅</span><span class="hidden sm:inline">Uña Detalle</span>
+      </button>
+      <button onclick="setViewMode('set')" id="mode-set" class="mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition text-gray-400 hover:text-white">
+        <span>🖐️</span><span class="hidden sm:inline">Set 5 Uñas</span>
+      </button>
+      <button onclick="setViewMode('tryon')" id="mode-tryon" class="mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition text-gray-400 hover:text-white">
+        <span>📸</span><span class="hidden sm:inline">Foto en Mano</span>
+      </button>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button onclick="openPhotoSamplerModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-brand-card hover:bg-brand-mint/20 text-brand-mint border border-brand-mint/30 text-xs font-bold flex items-center gap-1.5 transition" title="Extraer colores y texturas de una foto">
+        <span>🎨</span><span class="hidden lg:inline">Capturar Color/Textura</span>
+      </button>
+      <button onclick="openProjectsModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-brand-card hover:bg-white/10 text-white border border-white/10 text-xs font-bold flex items-center gap-1.5 transition">
+        <span>📁</span><span class="hidden md:inline">Mis Proyectos</span>
+      </button>
+      <button onclick="openExportModal()" class="px-3 sm:px-4 py-2 rounded-xl gold-gradient text-brand-black font-extrabold text-xs flex items-center gap-1.5 shadow-gold hover:brightness-110 transition">
+        <span>✨</span><span>Exportar HD</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- LEFT TOOLBAR: TOOLS, SHAPE, LAYERS -->
+    <aside class="w-full lg:w-72 bg-brand-surface border-b lg:border-b-0 lg:border-r border-white/10 p-3 flex flex-col gap-3.5 overflow-y-auto max-h-[42vh] lg:max-h-[calc(100vh-61px)]">
+      
+      <!-- Nail Selector Bar (Always accessible to switch finger) -->
+      <div class="bg-brand-black/70 p-2.5 rounded-2xl border border-white/10">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-rose">Uña Activa</span>
+          <button onclick="applyCurrentBaseToAll()" class="text-[10px] font-bold text-brand-mint hover:underline">
+            Aplicar base a las 5 ✨
+          </button>
+        </div>
+        <div class="grid grid-cols-5 gap-1.5" id="fingerSelectorGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tip Shape & Length -->
+      <div class="bg-brand-black/70 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-gold">Forma & Largo del Tip</span>
+          <button onclick="applyShapeToAll()" class="text-[10px] text-gray-400 hover:text-brand-gold">Igualar todas</button>
+        </div>
+        <div class="grid grid-cols-5 gap-1" id="shapeSelector">
+          <button onclick="setNailShape('almond')" data-shape="almond" class="shape-btn py-1.5 rounded-xl text-[10px] font-bold bg-brand-pink text-white">Almond</button>
+          <button onclick="setNailShape('coffin')" data-shape="coffin" class="shape-btn py-1.5 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">Coffin</button>
+          <button onclick="setNailShape('stiletto')" data-shape="stiletto" class="shape-btn py-1.5 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">Stiletto</button>
+          <button onclick="setNailShape('square')" data-shape="square" class="shape-btn py-1.5 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">Square</button>
+          <button onclick="setNailShape('oval')" data-shape="oval" class="shape-btn py-1.5 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">Oval</button>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <span class="text-[11px] text-gray-400 font-semibold">Largo:</span>
+          <div class="grid grid-cols-4 gap-1 flex-1" id="lengthSelector">
+            <button onclick="setNailLength('S')" data-len="S" class="len-btn py-1 rounded-lg text-[10px] font-bold bg-brand-card text-gray-300">S</button>
+            <button onclick="setNailLength('M')" data-len="M" class="len-btn py-1 rounded-lg text-[10px] font-bold bg-brand-card text-gray-300">M</button>
+            <button onclick="setNailLength('L')" data-len="L" class="len-btn py-1 rounded-lg text-[10px] font-bold bg-brand-mint text-brand-black">L</button>
+            <button onclick="setNailLength('XL')" data-len="XL" class="len-btn py-1 rounded-lg text-[10px] font-bold bg-brand-card text-gray-300">XL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawing Tools -->
+      <div class="bg-brand-black/70 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-pink">Herramientas de Estudio</span>
+          <div class="flex items-center gap-1">
+            <button onclick="undo()" class="p-1.5 rounded-lg bg-brand-card hover:bg-white/10 text-gray-300 text-xs" title="Deshacer (Ctrl+Z)">↩️</button>
+            <button onclick="redo()" class="p-1.5 rounded-lg bg-brand-card hover:bg-white/10 text-gray-300 text-xs" title="Rehacer (Ctrl+Y)">↪️</button>
+            <button onclick="clearActiveLayer()" class="p-1.5 rounded-lg bg-brand-card hover:bg-red-500/20 text-red-400 text-xs" title="Limpiar capa actual">🗑️</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1.5" id="toolGrid">
+          <button onclick="selectTool('brush')" data-tool="brush" class="tool-btn p-2 rounded-xl bg-brand-pink text-white flex flex-col items-center gap-0.5 text-[10px] font-bold shadow-pop">
+            <span class="text-base">🖌️</span><span>Pincel</span>
+          </button>
+          <button onclick="selectTool('airbrush')" data-tool="airbrush" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 hover:text-white flex flex-col items-center gap-0.5 text-[10px] font-bold">
+            <span class="text-base">💨</span><span>Aerógrafo</span>
+          </button>
+          <button onclick="selectTool('gel3d')" data-tool="gel3d" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 hover:text-white flex flex-col items-center gap-0.5 text-[10px] font-bold">
+            <span class="text-base">💧</span><span>Gel 3D</span>
+          </button>
+          <button onclick="selectTool('glitterBrush')" data-tool="glitterBrush" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 hover:text-white flex flex-col items-center gap-0.5 text-[10px] font-bold">
+            <span class="text-base">✨</span><span>Glitter</span>
+          </button>
+          <button onclick="selectTool('texture')" data-tool="texture" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 hover:text-white flex flex-col items-center gap-0.5 text-[10px] font-bold">
+            <span class="text-base">🧬</span><span>Textura</span>
+          </button>
+          <button onclick="selectTool('fill')" data-tool="fill" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 hover:text-white flex flex-col items-center gap-0.5 text-[10px] font-bold">
+            <span class="text-base">🪣</span><span>Base/Fill</span>
+          </button>
+          <button onclick="selectTool('eyedropper')" data-tool="eyedropper" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 hover:text-white flex flex-col items-center gap-0.5 text-[10px] font-bold">
+            <span class="text-base">💉</span><span>Gotero</span>
+          </button>
+          <button onclick="selectTool('eraser')" data-tool="eraser" class="tool-btn p-2 rounded-xl bg-brand-card text-gray-300 hover:text-white flex flex-col items-center gap-0.5 text-[10px] font-bold">
+            <span class="text-base">🧼</span><span>Goma</span>
+          </button>
+        </div>
+
+        <!-- Brush Sliders -->
+        <div class="space-y-2 pt-1">
+          <div>
+            <div class="flex justify-between text-[11px] text-gray-300 mb-1">
+              <span>Grosor de Trazo</span>
+              <span id="brushSizeLabel" class="font-bold text-brand-pink">6 px</span>
+            </div>
+            <input type="range" id="brushSizeSlider" min="1" max="45" value="6" class="w-full" oninput="updateBrushSize(this.value)">
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] text-gray-300 mb-1">
+              <span>Opacidad / Translúcido</span>
+              <span id="brushOpacityLabel" class="font-bold text-brand-mint">100%</span>
+            </div>
+            <input type="range" id="brushOpacitySlider" min="10" max="100" value="100" class="w-full" oninput="updateBrushOpacity(this.value)">
+          </div>
+        </div>
+
+        <!-- Symmetry Toggle -->
+        <div class="flex items-center justify-between pt-1 border-t border-white/5">
+          <span class="text-xs text-gray-300 font-medium flex items-center gap-1.5">🪞 Simetría Vertical</span>
+          <button id="symmetryToggle" onclick="toggleSymmetry()" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-brand-card text-gray-400 border border-white/10 transition">
+            OFF
+          </button>
+        </div>
+      </div>
+
+      <!-- Layers System -->
+      <div class="bg-brand-black/70 p-2.5 rounded-2xl border border-white/10 space-y-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-mint block">Capas de la Uña</span>
+        <div class="space-y-1.5" id="layersList">
+          <button onclick="selectLayer('relief')" data-layer="relief" class="layer-btn w-full px-3 py-2 rounded-xl bg-brand-card border border-white/5 flex items-center justify-between text-xs font-semibold text-gray-300 hover:text-white">
+            <span class="flex items-center gap-2">💎 Capa 3: Relieve 3D & Charms</span>
+            <span class="text-[10px] text-brand-gold">Top</span>
+          </button>
+          <button onclick="selectLayer('art')" data-layer="art" class="layer-btn w-full px-3 py-2 rounded-xl bg-brand-pink/20 border border-brand-pink flex items-center justify-between text-xs font-bold text-white">
+            <span class="flex items-center gap-2">🎨 Capa 2: Line Art & Diseño</span>
+            <span class="text-[10px] text-brand-pink">Activa</span>
+          </button>
+          <button onclick="selectLayer('base')" data-layer="base" class="layer-btn w-full px-3 py-2 rounded-xl bg-brand-card border border-white/5 flex items-center justify-between text-xs font-semibold text-gray-300 hover:text-white">
+            <span class="flex items-center gap-2">💅 Capa 1: Base & Degradado</span>
+            <span class="text-[10px] text-gray-400">Fondo</span>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- CENTER INTERACTIVE CANVAS STAGE -->
+    <main class="flex-1 bg-studio-grid relative flex flex-col items-center justify-center p-3 sm:p-6 overflow-hidden min-h-[440px]">
+      
+      <!-- Floating Top Info Pill -->
+      <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 z-20 pointer-events-none">
+        <div class="bg-brand-surface/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-[11px] text-gray-300 flex items-center gap-2 pointer-events-auto shadow-lg">
+          <span id="stageHintIcon">🖌️</span>
+          <span id="stageHintText">Dibuja libremente sobre el tip. Usa 2 dedos o rueda para hacer zoom.</span>
+        </div>
+
+        <!-- Zoom Controls (For Single & Set view) -->
+        <div id="zoomControls" class="bg-brand-surface/90 backdrop-blur-md px-2 py-1 rounded-full border border-white/10 flex items-center gap-1.5 pointer-events-auto shadow-lg">
+          <button onclick="adjustZoom(-0.15)" class="w-6 h-6 rounded-full bg-brand-card hover:bg-brand-pink text-white text-xs font-bold">-</button>
+          <span id="zoomLevelText" class="text-[11px] font-bold w-10 text-center">100%</span>
+          <button onclick="adjustZoom(0.15)" class="w-6 h-6 rounded-full bg-brand-card hover:bg-brand-pink text-white text-xs font-bold">+</button>
+          <button onclick="resetZoom()" class="px-2 py-0.5 rounded-full bg-brand-card hover:bg-white/10 text-[10px] text-gray-300">Reset</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: SINGLE NAIL DETAIL CANVAS -->
+      <div id="singleViewContainer" class="w-full h-full flex items-center justify-center relative">
+        <div id="singleCanvasWrapper" class="relative transition-transform duration-150 ease-out flex items-center justify-center">
+          <canvas id="singleNailCanvas" class="rounded-3xl cursor-crosshair touch-none drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]"></canvas>
+        </div>
+      </div>
+
+      <!-- VIEW 2: 5-NAIL SET MIX & MATCH STAGE -->
+      <div id="setViewContainer" class="hidden w-full h-full flex flex-col items-center justify-center gap-4">
+        <div class="flex items-end justify-center gap-2 sm:gap-5 md:gap-7 px-2 max-w-full overflow-x-auto py-4" id="setNailsRow">
+          <!-- 5 Interactive Nail Cards populated by JS -->
+        </div>
+        <p class="text-xs text-gray-400 bg-brand-surface/80 px-4 py-1.5 rounded-full border border-white/10">
+          💡 Toca cualquier uña para seleccionarla o dibuja directamente encima de cada tip
+        </p>
+      </div>
+
+      <!-- VIEW 3: VIRTUAL TRY-ON / HAND PHOTO OVERLAY -->
+      <div id="tryOnViewContainer" class="hidden w-full h-full flex flex-col items-center justify-center relative">
+        <!-- Photo / Camera Action Bar -->
+        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-2 bg-brand-surface/95 backdrop-blur-md p-2 rounded-2xl border border-white/15 shadow-2xl w-[94%] max-w-xl">
+          <label class="px-3 py-2 rounded-xl bg-brand-pink hover:bg-pink-600 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition">
+            <span>🖼️ Subir Foto Mano</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleHandPhotoUpload(event)">
+          </label>
+          <button onclick="startLiveCamera('hand')" class="px-3 py-2 rounded-xl bg-brand-mint text-brand-black hover:brightness-105 text-xs font-extrabold flex items-center gap-1.5 transition">
+            <span>📷 Cámara en Vivo</span>
+          </button>
+          <button id="tryOnDrawToggle" onclick="toggleTryOnDrawMode()" class="px-3 py-2 rounded-xl bg-brand-card text-gray-200 border border-white/10 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>✋ Mover Tips</span>
+          </button>
+          <button onclick="autoAlignTipsOnHand()" class="px-2.5 py-2 rounded-xl bg-brand-card hover:bg-white/10 text-brand-gold text-xs font-bold" title="Restaurar posición de los 5 tips">
+            <span>🔄 Centrar Tips</span>
+          </button>
+        </div>
+
+        <!-- Selected Tip Transform Controls in Try-On -->
+        <div id="tryOnTipControls" class="hidden sm:flex absolute right-3 top-14 z-30 flex-col gap-2 bg-brand-surface/90 backdrop-blur-md p-2.5 rounded-2xl border border-white/10 text-xs">
+          <span class="text-[10px] font-bold uppercase text-brand-gold">Ajustar Tip Activo</span>
+          <label class="flex flex-col gap-1 text-[10px] text-gray-300">
+            <span>Tamaño</span>
+            <input type="range" id="tipScaleSlider" min="0.4" max="2.2" step="0.05" value="1" oninput="updateSelectedTipTransform()">
+          </label>
+          <label class="flex flex-col gap-1 text-[10px] text-gray-300">
+            <span>Rotación</span>
+            <input type="range" id="tipRotateSlider" min="-180" max="180" step="1" value="0" oninput="updateSelectedTipTransform()">
+          </label>
+        </div>
+
+        <canvas id="tryOnCanvas" class="rounded-2xl border border-white/15 shadow-2xl max-w-full max-h-[72vh] touch-none"></canvas>
+      </div>
+
+    </main>
+
+    <!-- RIGHT PANEL: COLORS, EFFECTS, CHARMS & TEXTURE -->
+    <aside class="w-full lg:w-80 bg-brand-surface border-t lg:border-t-0 lg:border-l border-white/10 p-3 flex flex-col gap-3.5 overflow-y-auto max-h-[45vh] lg:max-h-[calc(100vh-61px)]">
+      
+      <!-- Finish & Nail Art Effects -->
+      <div class="bg-brand-black/70 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-mint">Efectos & Acabados Reales</span>
+          <span class="text-[10px] text-gray-400">Top Coat</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5" id="effectGrid">
+          <button onclick="setNailEffect('glossy')" data-effect="glossy" class="effect-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-brand-pink text-white">✨ Glossy</button>
+          <button onclick="setNailEffect('matte')" data-effect="matte" class="effect-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white"> VELVET Mate</button>
+          <button onclick="setNailEffect('chrome')" data-effect="chrome" class="effect-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">🪩 Chrome</button>
+          <button onclick="setNailEffect('cateye')" data-effect="cateye" class="effect-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">🐈 Cat-Eye</button>
+          <button onclick="setNailEffect('glitter')" data-effect="glitter" class="effect-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">💎 Glitter</button>
+          <button onclick="setNailEffect('jelly')" data-effect="jelly" class="effect-btn py-1.5 px-2 rounded-xl text-[10px] font-bold bg-brand-card text-gray-300 hover:text-white">🍬 Jelly</button>
+        </div>
+
+        <!-- Cat-Eye Magnetic Angle Control (Visible when cateye is active) -->
+        <div id="catEyeControl" class="hidden pt-1 border-t border-white/5">
+          <div class="flex justify-between text-[10px] text-brand-mint mb-1">
+            <span>🧲 Ángulo Imán Cat-Eye</span>
+            <span id="catEyeAngleLabel">45°</span>
+          </div>
+          <input type="range" min="0" max="360" value="45" class="w-full" oninput="updateCatEyeAngle(this.value)">
+        </div>
+
+        <!-- Ombre Quick Generator -->
+        <div class="pt-1.5 border-t border-white/5 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-gray-300 font-semibold">🌅 Ombré / Degradado:</span>
+          <div class="flex items-center gap-1.5">
+            <input type="color" id="ombreColor1" value="#FF2A85" class="w-6 h-6 rounded-lg bg-transparent border-0 cursor-pointer" title="Color Superior">
+            <input type="color" id="ombreColor2" value="#4FFFB0" class="w-6 h-6 rounded-lg bg-transparent border-0 cursor-pointer" title="Color Punta">
+            <button onclick="applyOmbreBase()" class="px-2.5 py-1 rounded-lg bg-brand-card hover:bg-brand-pink text-[10px] font-bold text-white border border-white/10 transition">
+              Aplicar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Studio & Curated Palettes -->
+      <div class="bg-brand-black/70 p-2.5 rounded-2xl border border-white/10 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-pink">Estudio de Color</span>
+          <div class="flex items-center gap-1.5">
+            <span id="activeColorHex" class="text-[10px] font-mono text-gray-300">#FF2A85</span>
+            <input type="color" id="mainColorPicker" value="#FF2A85" oninput="setActiveColor(this.value)" class="w-7 h-7 rounded-lg cursor-pointer bg-transparent border border-white/20">
+          </div>
+        </div>
+
+        <!-- Palette Category Tabs -->
+        <div class="flex gap-1 overflow-x-auto pb-1 text-[10px] font-bold" id="paletteTabs">
+          <button onclick="renderPalette('brand')" data-pal="brand" class="pal-tab px-2.5 py-1 rounded-full bg-brand-pink text-white whitespace-nowrap">✨ A Claws</button>
+          <button onclick="renderPalette('pop')" data-pal="pop" class="pal-tab px-2.5 py-1 rounded-full bg-brand-card text-gray-400 hover:text-white whitespace-nowrap">🎬 Pop/Fandom</button>
+          <button onclick="renderPalette('coquette')" data-pal="coquette" class="pal-tab px-2.5 py-1 rounded-full bg-brand-card text-gray-400 hover:text-white whitespace-nowrap">🎀 Coquette</button>
+          <button onclick="renderPalette('dark')" data-pal="dark" class="pal-tab px-2.5 py-1 rounded-full bg-brand-card text-gray-400 hover:text-white whitespace-nowrap">🖤 Dark/Goth</button>
+          <button onclick="renderPalette('fruit')" data-pal="fruit" class="pal-tab px-2.5 py-1 rounded-full bg-brand-card text-gray-400 hover:text-white whitespace-nowrap">🍓 Frutal</button>
+          <button onclick="renderPalette('chrome')" data-pal="chrome" class="pal-tab px-2.5 py-1 rounded-full bg-brand-card text-gray-400 hover:text-white whitespace-nowrap">🪩 Metales</button>
+          <button onclick="renderPalette('captured')" data-pal="captured" id="capturedTabBtn" class="pal-tab px-2.5 py-1 rounded-full bg-brand-card text-brand-mint hover:text-white whitespace-nowrap">📸 Capturados</button>
+        </div>
+
+        <!-- Color Swatches Grid -->
+        <div class="grid grid-cols-7 gap-1.5" id="colorSwatchesGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Captured Texture Pattern Preview -->
+        <div id="capturedTextureBox" class="hidden pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <canvas id="texturePreviewMini" width="32" height="32" class="w-8 h-8 rounded-lg border border-brand-mint"></canvas>
+            <div>
+              <p class="text-[10px] font-bold text-brand-mint">Textura Clonada Lista</p>
+              <p class="text-[9px] text-gray-400">Usa herramienta "Textura"</p>
+            </div>
+          </div>
+          <button onclick="selectTool('texture')" class="px-2 py-1 rounded-lg bg-brand-mint text-brand-black text-[10px] font-bold">Pintar</button>
+        </div>
+      </div>
+
+      <!-- 3D Charms & Stickers Stamp Library -->
+      <div class="bg-brand-black/70 p-2.5 rounded-2xl border border-white/10 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-gold">3D Charms & Stickers</span>
+          <span class="text-[10px] text-gray-400">Toca para estampar</span>
+        </div>
+        <div class="grid grid-cols-6 gap-1.5" id="charmsGrid">
+          <!-- Populated by JS -->
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-gray-400 pt-1">
+          <span>Tamaño Charm:</span>
+          <input type="range" id="charmSizeSlider" min="16" max="72" value="34" class="w-28">
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- MODAL 1: CAPTURE COLOR & TEXTURE FROM PHOTO / CAMERA -->
+  <div id="photoSamplerModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-brand-surface border border-white/15 rounded-3xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+            <span>📸</span> Escáner de Color & Textura
+          </h2>
+          <p class="text-xs text-gray-400">Toma foto a un esmalte, glitter o decoración para extraer su paleta y clonar su textura.</p>
+        </div>
+        <button onclick="closeModal('photoSamplerModal')" class="w-8 h-8 rounded-full bg-brand-card text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="flex gap-2">
+        <label class="flex-1 py-2.5 px-3 rounded-xl bg-brand-pink hover:bg-pink-600 text-white text-xs font-bold text-center cursor-pointer transition">
+          📁 Subir Foto de Referencia
+          <input type="file" accept="image/*" class="hidden" onchange="loadSamplerImage(event)">
+        </label>
+        <button onclick="startLiveCamera('sampler')" class="flex-1 py-2.5 px-3 rounded-xl bg-brand-mint text-brand-black font-extrabold text-xs hover:brightness-105 transition">
+          📷 Usar Cámara en Vivo
+        </button>
+      </div>
+
+      <!-- Sampler Canvas Area -->
+      <div class="relative bg-brand-black rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center min-h-[220px]">
+        <canvas id="samplerCanvas" class="max-w-full max-h-[280px] cursor-crosshair"></canvas>
+        <p id="samplerPlaceholder" class="text-xs text-gray-500 text-center px-6">
+          Sube una imagen o activa la cámara, luego toca cualquier zona de la foto para capturar ese color exacto y su patrón/textura.
+        </p>
+      </div>
+
+      <!-- Extracted Palette -->
+      <div id="extractedResults" class="hidden space-y-2">
+        <span class="text-[11px] font-bold text-brand-gold uppercase">Paleta Extraída Automáticamente:</span>
+        <div id="extractedSwatches" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('photoSamplerModal')" class="px-4 py-2 rounded-xl bg-brand-card text-gray-300 text-xs font-bold">Cerrar</button>
+        <button onclick="applyCapturedPaletteAndClose()" class="px-4 py-2 rounded-xl gold-gradient text-brand-black text-xs font-extrabold">
+          ✨ Usar Paleta y Textura
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: LIVE CAMERA CAPTURE -->
+  <div id="cameraModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+    <div class="bg-brand-surface border border-white/15 rounded-3xl max-w-md w-full p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-white">📷 Cámara A Claws Studios</h3>
+        <button onclick="stopLiveCamera()" class="w-8 h-8 rounded-full bg-brand-card text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden bg-black aspect-[3/4] flex items-center justify-center">
+        <video id="liveVideoFeed" autoplay playsinline class="w-full h-full object-cover"></video>
+        <!-- Hand Guide Overlay if capturing hand -->
+        <div id="cameraHandGuide" class="hidden absolute inset-0 pointer-events-none border-2 border-dashed border-brand-mint/60 rounded-2xl flex items-end justify-center pb-4">
+          <span class="bg-black/70 text-brand-mint text-[11px] px-3 py-1 rounded-full font-bold">Encuadra tu mano con buena luz ✨</span>
+        </div>
+      </div>
+      <div class="flex justify-center gap-3">
+        <button onclick="switchCameraFacing()" class="px-4 py-2.5 rounded-xl bg-brand-card text-white text-xs font-bold">🔄 Girar Cámara</button>
+        <button onclick="captureCameraFrame()" class="px-6 py-2.5 rounded-xl bg-brand-pink text-white text-xs font-extrabold shadow-pop">📸 Tomar Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MY PROJECTS (CLOUD / WEB PERSISTENCE) -->
+  <div id="projectsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-brand-surface border border-white/15 rounded-3xl max-w-3xl w-full p-5 space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-xl text-white flex items-center gap-2">
+            <span>📁</span> Mis Proyectos & Colecciones
+          </h2>
+          <p class="text-xs text-gray-400">Tus sets se guardan en la web para que sigas editando cuando quieras.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="createNewProject()" class="px-3.5 py-2 rounded-xl bg-brand-pink text-white text-xs font-bold shadow-pop hover:brightness-110">
+            + Nuevo Set
+          </button>
+          <button onclick="closeModal('projectsModal')" class="w-8 h-8 rounded-full bg-brand-card text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 overflow-y-auto pr-1 py-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: EXPORT HD & SHARE CARD -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-brand-surface border border-white/15 rounded-3xl max-w-xl w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-xl text-white">✨ Exportar & Compartir en Alta Calidad</h2>
+          <p class="text-xs text-gray-400">Descarga en PNG HD (2048px) listo para Instagram, TikTok o enviar a clientas.</p>
+        </div>
+        <button onclick="closeModal('exportModal')" class="w-8 h-8 rounded-full bg-brand-card text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Export Style Options -->
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="setExportStyle('brandCard')" id="exp-brandCard" class="exp-style-btn py-2 px-3 rounded-xl bg-brand-pink text-white text-xs font-bold">
+          💖 Tarjeta Studio
+        </button>
+        <button onclick="setExportStyle('transparentSet')" id="exp-transparentSet" class="exp-style-btn py-2 px-3 rounded-xl bg-brand-card text-gray-300 text-xs font-bold">
+          🏁 Set Sin Fondo
+        </button>
+        <button onclick="setExportStyle('singleDetail')" id="exp-singleDetail" class="exp-style-btn py-2 px-3 rounded-xl bg-brand-card text-gray-300 text-xs font-bold">
+          💅 Uña Individual
+        </button>
+      </div>
+
+      <!-- High-Res Preview -->
+      <div class="checkerboard rounded-2xl border border-white/15 p-3 flex items-center justify-center max-h-[320px] overflow-hidden">
+        <img id="exportPreviewImg" alt="Vista previa HD" class="max-h-[290px] w-auto rounded-xl shadow-2xl object-contain" />
+      </div>
+
+      <!-- Share & Download Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+        <button onclick="downloadExportedPNG()" class="py-2.5 px-4 rounded-xl gold-gradient text-brand-black font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-gold hover:brightness-110">
+          <span>⬇️ Descargar PNG HD</span>
+        </button>
+        <button onclick="copyExportedImage()" class="py-2.5 px-4 rounded-xl bg-brand-card hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-white/10">
+          <span>📋 Copiar Imagen</span>
+        </button>
+        <button onclick="shareExportedImage()" class="py-2.5 px-4 rounded-xl bg-brand-mint text-brand-black font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-mint hover:brightness-105">
+          <span>📲 Compartir Set</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- FIREBASE & APP LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, getDocs, deleteDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==========================================
+    // 1. CLOUD PERSISTENCE SETUP (FIRESTORE)
+    // ==========================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'a-claws-studios-default';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isFirebaseReady = false;
+
+    async function initCloudStorage() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            isFirebaseReady = !!user;
+            if (isFirebaseReady) {
+              loadProjectsFromCloud();
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("Cloud storage fallback to session memory:", err);
+      }
+    }
+
+    // ==========================================
+    // 2. APPLICATION STATE & NAIL ARCHITECTURE
+    // ==========================================
+    const FINGER_NAMES = [
+      { id: 0, name: 'Pulgar', short: 'Pulgar' },
+      { id: 1, name: 'Índice', short: 'Índice' },
+      { id: 2, name: 'Medio', short: 'Medio' },
+      { id: 3, name: 'Anular', short: 'Anular' },
+      { id: 4, name: 'Meñique', short: 'Meñique' }
+    ];
+
+    const CURATED_PALETTES = {
+      brand: ['#FF2A85', '#E88D9E', '#FFB3D1', '#4FFFB0', '#10B981', '#F5C451', '#C99324', '#111115', '#FFFFFF', '#FFF0F5', '#9D4EDD', '#FF758F', '#A3F7BF', '#2B2D42'],
+      pop: ['#FF0055', '#00F5D4', '#FEE440', '#9B5DE5', '#00BBF9', '#F15BB5', '#FF5400', '#3A86FF', '#8338EC', '#FFBE0B', '#FB5607', '#06D6A0', '#EF476F', '#118AB2'],
+      coquette: ['#FFD6E0', '#FFEF9F', '#C1FBA4', '#7BF1A8', '#90F1EF', '#FDE2E4', '#FAD2E1', '#E2ECE9', '#BEE1E6', '#DFE7FD', '#CDDAFD', '#FFF1E6', '#F8EDEB', '#D8E2DC'],
+      dark: ['#0B090A', '#161A1D', '#660708', '#A4161A', '#BA181B', '#E5383B', '#3C096C', '#5A189A', '#240046', '#2B2D42', '#4A4E69', '#9A8C98', '#C9ADA7', '#D4AF37'],
+      fruit: ['#FF4D6D', '#FF758F', '#FFB703', '#FB8500', '#8AC926', '#52B788', '#2D6A4F', '#FFCCD5', '#FFF3B0', '#E09F3E', '#9E2A2B', '#B5E48C', '#D9ED92', '#FF9F1C'],
+      chrome: ['#E5E5E5', '#FCA311', '#D4AF37', '#FFD700', '#C0C0C0', '#B76E79', '#E0BFB8', '#72EFDD', '#64DFDF', '#56CFE1', '#B5179E', '#F72585', '#A9D6E5', '#2A6F97'],
+      captured: ['#FF2A85', '#4FFFB0', '#F5C451']
+    };
+
+    const CHARMS_LIBRARY = [
+      { id: 'bow', label: 'Moño 3D', emoji: '🎀', type: 'bow' },
+      { id: 'heart', label: 'Corazón Gem', emoji: '💖', type: 'heart' },
+      { id: 'star', label: 'Destello Y2K', emoji: '✨', type: 'sparkle' },
+      { id: 'pearl', label: 'Perla Nácar', emoji: '⚪', type: 'pearl' },
+      { id: 'cherry', label: 'Cereza 3D', emoji: '🍒', type: 'cherry' },
+      { id: 'butterfly', label: 'Mariposa', emoji: '🦋', type: 'butterfly' },
+      { id: 'cross', label: 'Cruz Chrome', emoji: '✝️', type: 'cross' },
+      { id: 'flower', label: 'Flor 5P', emoji: '🌸', type: 'flower' },
+      { id: 'flame', label: 'Flama', emoji: '🔥', type: 'flame' },
+      { id: 'skull', label: 'Calavera', emoji: '💀', type: 'skull' },
+      { id: 'moon', label: 'Luna Gold', emoji: '🌙', type: 'moon' },
+      { id: 'drop', label: 'Gota Gel', emoji: '💧', type: 'drop' }
+    ];
+
+    // Internal offscreen resolution per nail tip for crisp HD quality
+    const TIP_W = 360;
+    const TIP_H = 680;
+
+    const state = {
+      projectId: 'proj_' + Date.now(),
+      projectTitle: 'Set Fantasía Pop ✨',
+      viewMode: 'single', // 'single' | 'set' | 'tryon'
+      activeNailIndex: 2, // Start on Middle finger (centro)
+      activeTool: 'brush',
+      activeLayer: 'art', // 'base' | 'art' | 'relief'
+      activeColor: '#FF2A85',
+      brushSize: 6,
+      brushOpacity: 1.0,
+      symmetry: false,
+      zoom: 1.0,
+      capturedPattern: null,
+      capturedPalette: ['#FF2A85', '#4FFFB0', '#F5C451'],
+      nails: [],
+      // Try-on state
+      handImage: null,
+      tryOnDrawMode: false, // false = move/transform tips, true = draw on active tip
+      tipTransforms: [
+        { x: 0.18, y: 0.62, scale: 0.85, angle: -28 },
+        { x: 0.34, y: 0.38, scale: 0.92, angle: -10 },
+        { x: 0.50, y: 0.32, scale: 1.0, angle: 0 },
+        { x: 0.66, y: 0.37, scale: 0.92, angle: 10 },
+        { x: 0.81, y: 0.48, scale: 0.80, angle: 22 }
+      ],
+      savedProjects: []
+    };
+
+    // Create offscreen layer canvases for each of the 5 nails
+    function createNailModel(index) {
+      const makeLayer = () => {
+        const c = document.createElement('canvas');
+        c.width = TIP_W;
+        c.height = TIP_H;
+        return c;
+      };
+      const baseCanvas = makeLayer();
+      const artCanvas = makeLayer();
+      const reliefCanvas = makeLayer();
+
+      // Default stylish starter base
+      const starterColors = ['#FF2A85', '#FFF0F5', '#FF2A85', '#4FFFB0', '#FF2A85'];
+      const ctx = baseCanvas.getContext('2d');
+      ctx.fillStyle = starterColors[index] || '#FF2A85';
+      ctx.fillRect(0, 0, TIP_W, TIP_H);
+
+      return {
+        index,
+        shape: 'almond',
+        length: 'L',
+        effect: index === 3 ? 'chrome' : 'glossy',
+        catEyeAngle: 45,
+        layers: {
+          base: baseCanvas,
+          art: artCanvas,
+          relief: reliefCanvas
+        },
+        history: [],
+        redoStack: []
+      };
+    }
+
+    for (let i = 0; i < 5; i++) {
+      state.nails.push(createNailModel(i));
+    }
+
+    // ==========================================
+    // 3. NAIL TIP GEOMETRY & PATH GENERATOR
+    // ==========================================
+    function getLengthMultiplier(len) {
+      switch (len) {
+        case 'S': return 0.62;
+        case 'M': return 0.76;
+        case 'L': return 0.90;
+        case 'XL': return 1.0;
+        default: return 0.88;
+      }
+    }
+
+    function createTipPath(ctx, shape, lengthCode, w = TIP_W, h = TIP_H) {
+      const mult = getLengthMultiplier(lengthCode);
+      const padX = w * 0.14;
+      const topY = h * (1 - mult) + h * 0.04;
+      const botY = h * 0.96;
+      const nailW = w - padX * 2;
+      const nailH = botY - topY;
+      const cx = w / 2;
+
+      ctx.beginPath();
+      // Cuticle base curve (bottom)
+      const cuticleR = nailW * 0.48;
+      const baseSideY = botY - cuticleR * 0.55;
+
+      if (shape === 'square') {
+        const taper = nailW * 0.04;
+        ctx.moveTo(padX + taper, topY + 14);
+        ctx.quadraticCurveTo(padX + taper, topY, padX + taper + 14, topY);
+        ctx.lineTo(w - padX - taper - 14, topY);
+        ctx.quadraticCurveTo(w - padX - taper, topY, w - padX - taper, topY + 14);
+        ctx.lineTo(w - padX, baseSideY);
+        ctx.bezierCurveTo(w - padX, botY + 10, padX, botY + 10, padX, baseSideY);
+        ctx.closePath();
+      } else if (shape === 'coffin') {
+        const tipHalfW = nailW * 0.24;
+        ctx.moveTo(cx - tipHalfW, topY);
+        ctx.lineTo(cx + tipHalfW, topY);
+        ctx.quadraticCurveTo(w - padX * 0.92, topY + nailH * 0.45, w - padX, baseSideY);
+        ctx.bezierCurveTo(w - padX, botY + 10, padX, botY + 10, padX, baseSideY);
+        ctx.quadraticCurveTo(padX * 0.92, topY + nailH * 0.45, cx - tipHalfW, topY);
+        ctx.closePath();
+      } else if (shape === 'stiletto') {
+        ctx.moveTo(cx, topY);
+        ctx.bezierCurveTo(cx + nailW * 0.36, topY + nailH * 0.35, w - padX, topY + nailH * 0.65, w - padX, baseSideY);
+        ctx.bezierCurveTo(w - padX, botY + 10, padX, botY + 10, padX, baseSideY);
+        ctx.bezierCurveTo(padX, topY + nailH * 0.65, cx - nailW * 0.36, topY + nailH * 0.35, cx, topY);
+        ctx.closePath();
+      } else if (shape === 'oval') {
+        ctx.moveTo(padX, topY + nailW * 0.48);
+        ctx.bezierCurveTo(padX, topY - 4, w - padX, topY - 4, w - padX, topY + nailW * 0.48);
+        ctx.lineTo(w - padX, baseSideY);
+        ctx.bezierCurveTo(w - padX, botY + 10, padX, botY + 10, padX, baseSideY);
+        ctx.closePath();
+      } else {
+        // Default: Almond
+        ctx.moveTo(cx, topY);
+        ctx.bezierCurveTo(cx + nailW * 0.44, topY + nailH * 0.16, w - padX, topY + nailH * 0.52, w - padX, baseSideY);
+        ctx.bezierCurveTo(w - padX, botY + 10, padX, botY + 10, padX, baseSideY);
+        ctx.bezierCurveTo(padX, topY + nailH * 0.52, cx - nailW * 0.44, topY + nailH * 0.16, cx, topY);
+        ctx.closePath();
+      }
+    }
+
+    // ==========================================
+    // 4. COMPOSITE RENDERER (LAYERS + EFFECTS)
+    // ==========================================
+    function renderNailComposite(nail, targetCtx, w = TIP_W, h = TIP_H, options = {}) {
+      const { showGuides = false } = options;
+      targetCtx.save();
+      targetCtx.clearRect(0, 0, w, h);
+
+      // Clip to tip shape
+      createTipPath(targetCtx, nail.shape, nail.length, w, h);
+      targetCtx.save();
+      targetCtx.clip();
+
+      // Jelly effect lowers base opacity slightly for translucent gel look
+      if (nail.effect === 'jelly') {
+        targetCtx.globalAlpha = 0.78;
+      }
+      targetCtx.drawImage(nail.layers.base, 0, 0, w, h);
+      targetCtx.globalAlpha = 1.0;
+
+      // Draw Line Art Layer
+      targetCtx.drawImage(nail.layers.art, 0, 0, w, h);
+
+      // Apply Surface Finish Shader Effects
+      if (nail.effect === 'chrome') {
+        const grad = targetCtx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, 'rgba(255,255,255,0.65)');
+        grad.addColorStop(0.25, 'rgba(255,255,255,0.05)');
+        grad.addColorStop(0.5, 'rgba(255,240,250,0.75)');
+        grad.addColorStop(0.75, 'rgba(20,20,30,0.28)');
+        grad.addColorStop(1, 'rgba(255,255,255,0.55)');
+        targetCtx.globalCompositeOperation = 'overlay';
+        targetCtx.fillStyle = grad;
+        targetCtx.fillRect(0, 0, w, h);
+        targetCtx.globalCompositeOperation = 'source-over';
+      } else if (nail.effect === 'cateye') {
+        const rad = (nail.catEyeAngle * Math.PI) / 180;
+        const cx = w / 2 + Math.cos(rad) * 35;
+        const cy = h / 2 + Math.sin(rad) * 60;
+        const catGrad = targetCtx.createRadialGradient(cx, cy, 8, cx, cy, w * 0.65);
+        catGrad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+        catGrad.addColorStop(0.35, 'rgba(79, 255, 176, 0.35)');
+        catGrad.addColorStop(1, 'rgba(0, 0, 0, 0.35)');
+        targetCtx.globalCompositeOperation = 'screen';
+        targetCtx.fillStyle = catGrad;
+        targetCtx.fillRect(0, 0, w, h);
+        targetCtx.globalCompositeOperation = 'source-over';
+      } else if (nail.effect === 'glitter') {
+        // Deterministic sparkling particles inside tip
+        targetCtx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (let i = 0; i < 95; i++) {
+          const gx = ((i * 73) % 100) / 100 * w;
+          const gy = ((i * 137) % 100) / 100 * h;
+          const r = (i % 3) + 1;
+          targetCtx.beginPath();
+          targetCtx.arc(gx, gy, r, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+      }
+
+      // Draw 3D Relief & Charms Layer on top of finish
+      targetCtx.drawImage(nail.layers.relief, 0, 0, w, h);
+
+      // Top Coat Specular Highlight (unless Matte)
+      if (nail.effect !== 'matte') {
+        const glossGrad = targetCtx.createLinearGradient(w * 0.2, 0, w * 0.55, 0);
+        glossGrad.addColorStop(0, 'rgba(255,255,255,0)');
+        glossGrad.addColorStop(0.5, nail.effect === 'chrome' ? 'rgba(255,255,255,0.48)' : 'rgba(255,255,255,0.28)');
+        glossGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        targetCtx.fillStyle = glossGrad;
+        targetCtx.fillRect(w * 0.22, h * 0.08, w * 0.22, h * 0.82);
+
+        // Edge rim light for 3D curvature
+        const rimGrad = targetCtx.createLinearGradient(0, 0, w, 0);
+        rimGrad.addColorStop(0, 'rgba(0,0,0,0.25)');
+        rimGrad.addColorStop(0.18, 'rgba(255,255,255,0.12)');
+        rimGrad.addColorStop(0.82, 'rgba(255,255,255,0.05)');
+        rimGrad.addColorStop(1, 'rgba(0,0,0,0.28)');
+        targetCtx.fillStyle = rimGrad;
+        targetCtx.fillRect(0, 0, w, h);
+      } else {
+        // Soft velvety matte sheen
+        targetCtx.fillStyle = 'rgba(255,255,255,0.05)';
+        targetCtx.fillRect(0, 0, w, h);
+      }
+
+      // Symmetry Center Guideline if enabled
+      if (showGuides && state.symmetry) {
+        targetCtx.strokeStyle = 'rgba(79, 255, 176, 0.7)';
+        targetCtx.setLineDash([6, 6]);
+        targetCtx.lineWidth = 2;
+        targetCtx.beginPath();
+        targetCtx.moveTo(w / 2, 0);
+        targetCtx.lineTo(w / 2, h);
+        targetCtx.stroke();
+        targetCtx.setLineDash([]);
+      }
+
+      targetCtx.restore(); // Unclip
+
+      // Crisp Tip Border Outline
+      createTipPath(targetCtx, nail.shape, nail.length, w, h);
+      targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      targetCtx.lineWidth = 2.5;
+      targetCtx.stroke();
+
+      targetCtx.restore();
+    }
+
+    // ==========================================
+    // 5. UNDO / REDO HISTORY SNAPSHOTS
+    // ==========================================
+    function saveHistorySnapshot(nail) {
+      const snap = {
+        base: nail.layers.base.toDataURL(),
+        art: nail.layers.art.toDataURL(),
+        relief: nail.layers.relief.toDataURL()
+      };
+      nail.history.push(snap);
+      if (nail.history.length > 20) nail.history.shift();
+      nail.redoStack = [];
+    }
+
+    function restoreSnapshot(nail, snap) {
+      ['base', 'art', 'relief'].forEach(layerKey => {
+        const img = new Image();
+        img.onload = () => {
+          const ctx = nail.layers[layerKey].getContext('2d');
+          ctx.clearRect(0, 0, TIP_W, TIP_H);
+          ctx.drawImage(img, 0, 0);
+          refreshAllViews();
+        };
+        img.src = snap[layerKey];
+      });
+    }
+
+    window.undo = function() {
+      const nail = state.nails[state.activeNailIndex];
+      if (!nail.history.length) return showToast('Nada que deshacer');
+      const current = {
+        base: nail.layers.base.toDataURL(),
+        art: nail.layers.art.toDataURL(),
+        relief: nail.layers.relief.toDataURL()
+      };
+      nail.redoStack.push(current);
+      const prev = nail.history.pop();
+      restoreSnapshot(nail, prev);
+    };
+
+    window.redo = function() {
+      const nail = state.nails[state.activeNailIndex];
+      if (!nail.redoStack.length) return showToast('Nada que rehacer');
+      const current = {
+        base: nail.layers.base.toDataURL(),
+        art: nail.layers.art.toDataURL(),
+        relief: nail.layers.relief.toDataURL()
+      };
+      nail.history.push(current);
+      const next = nail.redoStack.pop();
+      restoreSnapshot(nail, next);
+    };
+
+    window.clearActiveLayer = function() {
+      const nail = state.nails[state.activeNailIndex];
+      saveHistorySnapshot(nail);
+      const ctx = nail.layers[state.activeLayer].getContext('2d');
+      ctx.clearRect(0, 0, TIP_W, TIP_H);
+      refreshAllViews();
+      triggerAutoSave();
+      showToast('Capa limpia ✨');
+    };
+
+    // ==========================================
+    // 6. DRAWING ENGINE (BRUSH, 3D GEL, GLITTER, TEXTURE)
+    // ==========================================
+    let isDrawing = false;
+    let lastPt = null;
+
+    function paintStrokeSegment(nail, pt1, pt2) {
+      const layerCanvas = nail.layers[state.activeLayer];
+      const ctx = layerCanvas.getContext('2d');
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const drawSingleLine = (pA, pB) => {
+        if (state.activeTool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+          ctx.lineWidth = state.brushSize * 1.4;
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.stroke();
+        } else if (state.activeTool === 'airbrush') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = state.brushOpacity * 0.22;
+          const r = state.brushSize * 2.2;
+          const grad = ctx.createRadialGradient(pB.x, pB.y, 1, pB.x, pB.y, r);
+          grad.addColorStop(0, state.activeColor);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pB.x, pB.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (state.activeTool === 'gel3d') {
+          // 3D Builder Gel with drop shadow + specular highlight
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = Math.max(0.65, state.brushOpacity);
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+          ctx.shadowBlur = 7;
+          ctx.shadowOffsetX = 3;
+          ctx.shadowOffsetY = 4;
+          ctx.strokeStyle = state.activeColor;
+          ctx.lineWidth = state.brushSize * 1.3;
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.stroke();
+
+          // Inner specular ridge
+          ctx.shadowColor = 'transparent';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.lineWidth = Math.max(1.5, state.brushSize * 0.32);
+          ctx.beginPath();
+          ctx.moveTo(pA.x - 1.5, pA.y - 1.5);
+          ctx.lineTo(pB.x - 1.5, pB.y - 1.5);
+          ctx.stroke();
+        } else if (state.activeTool === 'glitterBrush') {
+          ctx.globalAlpha = state.brushOpacity;
+          for (let i = 0; i < 6; i++) {
+            const ox = (Math.random() - 0.5) * state.brushSize * 2.5;
+            const oy = (Math.random() - 0.5) * state.brushSize * 2.5;
+            ctx.fillStyle = i % 2 === 0 ? state.activeColor : '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(pB.x + ox, pB.y + oy, Math.random() * 2.5 + 0.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (state.activeTool === 'texture' && state.capturedPattern) {
+          ctx.globalAlpha = state.brushOpacity;
+          ctx.strokeStyle = state.capturedPattern;
+          ctx.lineWidth = state.brushSize * 1.8;
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.stroke();
+        } else {
+          // Standard Precision Brush
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = state.brushOpacity;
+          ctx.strokeStyle = state.activeColor;
+          ctx.lineWidth = state.brushSize;
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.stroke();
+        }
+      };
+
+      drawSingleLine(pt1, pt2);
+
+      // Horizontal Symmetry Mirroring
+      if (state.symmetry) {
+        drawSingleLine(
+          { x: TIP_W - pt1.x, y: pt1.y },
+          { x: TIP_W - pt2.x, y: pt2.y }
+        );
+      }
+
+      ctx.restore();
+    }
+
+    function handleCanvasActionStart(nail, pt) {
+      if (state.activeTool === 'fill') {
+        saveHistorySnapshot(nail);
+        const ctx = nail.layers[state.activeLayer].getContext('2d');
+        ctx.save();
+        ctx.globalAlpha = state.brushOpacity;
+        ctx.fillStyle = (state.activeTool === 'texture' && state.capturedPattern) ? state.capturedPattern : state.activeColor;
+        ctx.fillRect(0, 0, TIP_W, TIP_H);
+        ctx.restore();
+        refreshAllViews();
+        triggerAutoSave();
+        return;
+      }
+
+      if (state.activeTool === 'eyedropper') {
+        const tempC = document.createElement('canvas');
+        tempC.width = TIP_W;
+        tempC.height = TIP_H;
+        renderNailComposite(nail, tempC.getContext('2d'), TIP_W, TIP_H);
+        const px = tempC.getContext('2d').getImageData(Math.floor(pt.x), Math.floor(pt.y), 1, 1).data;
+        if (px[3] > 0) {
+          const hex = rgbToHex(px[0], px[1], px[2]);
+          setActiveColor(hex);
+          showToast(`Color capturado: ${hex}`);
+          selectTool('brush');
+        }
+        return;
+      }
+
+      saveHistorySnapshot(nail);
+      isDrawing = true;
+      lastPt = pt;
+      paintStrokeSegment(nail, pt, { x: pt.x + 0.1, y: pt.y + 0.1 });
+      refreshAllViews();
+    }
+
+    function handleCanvasActionMove(nail, pt) {
+      if (!isDrawing || !lastPt) return;
+      paintStrokeSegment(nail, lastPt, pt);
+      lastPt = pt;
+      refreshAllViews();
+    }
+
+    function handleCanvasActionEnd() {
+      if (isDrawing) {
+        isDrawing = false;
+        lastPt = null;
+        triggerAutoSave();
+      }
+    }
+
+    // ==========================================
+    // 7. SINGLE NAIL CANVAS EVENTS & SIZING
+    // ==========================================
+    const singleCanvas = document.getElementById('singleNailCanvas');
+    const singleCtx = singleCanvas.getContext('2d');
+
+    function resizeSingleCanvas() {
+      const container = document.getElementById('singleViewContainer');
+      const maxH = Math.max(360, container.clientHeight - 36);
+      const ratio = TIP_W / TIP_H;
+      singleCanvas.height = Math.min(620, maxH);
+      singleCanvas.width = singleCanvas.height * ratio;
+      renderSingleView();
+    }
+
+    function getSingleCanvasCoords(e) {
+      const rect = singleCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * TIP_W,
+        y: ((clientY - rect.top) / rect.height) * TIP_H
+      };
+    }
+
+    singleCanvas.addEventListener('mousedown', (e) => {
+      handleCanvasActionStart(state.nails[state.activeNailIndex], getSingleCanvasCoords(e));
+    });
+    singleCanvas.addEventListener('mousemove', (e) => {
+      handleCanvasActionMove(state.nails[state.activeNailIndex], getSingleCanvasCoords(e));
+    });
+    window.addEventListener('mouseup', handleCanvasActionEnd);
+
+    singleCanvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        handleCanvasActionStart(state.nails[state.activeNailIndex], getSingleCanvasCoords(e));
+      }
+    }, { passive: false });
+    singleCanvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        handleCanvasActionMove(state.nails[state.activeNailIndex], getSingleCanvasCoords(e));
+      }
+    }, { passive: false });
+    singleCanvas.addEventListener('touchend', handleCanvasActionEnd);
+
+    function renderSingleView() {
+      const nail = state.nails[state.activeNailIndex];
+      renderNailComposite(nail, singleCtx, singleCanvas.width, singleCanvas.height, { showGuides: true });
+    }
+
+    // ==========================================
+    // 8. SET OF 5 NAILS (MIX & MATCH VIEW)
+    // ==========================================
+    function buildSetViewDOM() {
+      const row = document.getElementById('setNailsRow');
+      row.innerHTML = '';
+      const scaleFactors = [0.88, 0.96, 1.0, 0.95, 0.82]; // Realistic finger proportions
+
+      state.nails.forEach((nail, idx) => {
+        const card = document.createElement('div');
+        card.id = `set-nail-card-${idx}`;
+        card.className = `flex flex-col items-center gap-2 p-2 rounded-2xl transition cursor-pointer border ${
+          idx === state.activeNailIndex ? 'bg-brand-pink/15 border-brand-pink shadow-pop' : 'bg-brand-surface/60 border-white/10 hover:border-white/30'
+        }`;
+        card.onclick = () => selectActiveNail(idx);
+
+        const c = document.createElement('canvas');
+        c.id = `set-nail-canvas-${idx}`;
+        c.width = 150;
+        c.height = Math.round(285 * scaleFactors[idx]);
+        c.className = 'touch-none cursor-crosshair';
+
+        // Direct drawing on 5-nail view!
+        const getLocalPt = (ev) => {
+          const r = c.getBoundingClientRect();
+          const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+          const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+          return {
+            x: ((cx - r.left) / r.width) * TIP_W,
+            y: ((cy - r.top) / r.height) * TIP_H
+          };
+        };
+
+        c.addEventListener('mousedown', (ev) => {
+          ev.stopPropagation();
+          selectActiveNail(idx);
+          handleCanvasActionStart(nail, getLocalPt(ev));
+        });
+        c.addEventListener('mousemove', (ev) => {
+          if (isDrawing && state.activeNailIndex === idx) {
+            handleCanvasActionMove(nail, getLocalPt(ev));
+          }
+        });
+        c.addEventListener('touchstart', (ev) => {
+          ev.stopPropagation();
+          ev.preventDefault();
+          selectActiveNail(idx);
+          handleCanvasActionStart(nail, getLocalPt(ev));
+        }, { passive: false });
+        c.addEventListener('touchmove', (ev) => {
+          ev.preventDefault();
+          if (isDrawing && state.activeNailIndex === idx) {
+            handleCanvasActionMove(nail, getLocalPt(ev));
+          }
+        }, { passive: false });
+
+        const label = document.createElement('span');
+        label.className = `text-[11px] font-bold ${idx === state.activeNailIndex ? 'text-brand-pink' : 'text-gray-300'}`;
+        label.textContent = FINGER_NAMES[idx].name;
+
+        card.appendChild(c);
+        card.appendChild(label);
+        row.appendChild(card);
+      });
+      renderSetView();
+    }
+
+    function renderSetView() {
+      state.nails.forEach((nail, idx) => {
+        const c = document.getElementById(`set-nail-canvas-${idx}`);
+        const card = document.getElementById(`set-nail-card-${idx}`);
+        if (!c || !card) return;
+        card.className = `flex flex-col items-center gap-2 p-2 rounded-2xl transition cursor-pointer border ${
+          idx === state.activeNailIndex ? 'bg-brand-pink/15 border-brand-pink shadow-pop' : 'bg-brand-surface/60 border-white/10 hover:border-white/30'
+        }`;
+        renderNailComposite(nail, c.getContext('2d'), c.width, c.height, { showGuides: false });
+      });
+    }
+
+    // ==========================================
+    // 9. VIRTUAL TRY-ON (HAND PHOTO + OVERLAY TIPS)
+    // ==========================================
+    const tryOnCanvas = document.getElementById('tryOnCanvas');
+    const tryOnCtx = tryOnCanvas.getContext('2d');
+    let draggingTipIdx = -1;
+    let dragOffset = { x: 0, y: 0 };
+
+    function initDefaultHandPlaceholder() {
+      // Draw a chic studio silhouette hand guide so user can test immediately even before uploading
+      const c = document.createElement('canvas');
+      c.width = 720;
+      c.height = 900;
+      const ctx = c.getContext('2d');
+      const bg = ctx.createLinearGradient(0, 0, 720, 900);
+      bg.addColorStop(0, '#2A212C');
+      bg.addColorStop(1, '#181822');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 720, 900);
+
+      // Stylized warm skin-tone hand silhouette
+      ctx.fillStyle = '#D9A79C';
+      ctx.beginPath();
+      // Palm
+      ctx.roundRect(190, 440, 340, 320, 110);
+      // Wrist
+      ctx.rect(250, 700, 220, 220);
+      // 5 Fingers
+      ctx.roundRect(105, 490, 75, 190, 38); // Thumb
+      ctx.roundRect(215, 250, 66, 240, 33); // Index
+      ctx.roundRect(327, 200, 68, 270, 34); // Middle
+      ctx.roundRect(438, 240, 65, 250, 32); // Ring
+      ctx.roundRect(542, 330, 58, 200, 29); // Pinky
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.font = 'bold 20px "Plus Jakarta Sans"';
+      ctx.textAlign = 'center';
+      ctx.fillText('Sube una foto de tu mano o usa la cámara en vivo abajo 👇', 360, 845);
+
+      const img = new Image();
+      img.onload = () => {
+        state.handImage = img;
+        renderTryOnView();
+      };
+      img.src = c.toDataURL();
+    }
+
+    window.handleHandPhotoUpload = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          state.handImage = img;
+          renderTryOnView();
+          showToast('Foto cargada. Arrastra cada uña sobre tus dedos 💅');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.toggleTryOnDrawMode = function() {
+      state.tryOnDrawMode = !state.tryOnDrawMode;
+      const btn = document.getElementById('tryOnDrawToggle');
+      if (state.tryOnDrawMode) {
+        btn.innerHTML = '<span>🖌️ Dibujar Encima</span>';
+        btn.classList.add('bg-brand-pink', 'text-white');
+        btn.classList.remove('bg-brand-card', 'text-gray-200');
+      } else {
+        btn.innerHTML = '<span>✋ Mover Tips</span>';
+        btn.classList.remove('bg-brand-pink', 'text-white');
+        btn.classList.add('bg-brand-card', 'text-gray-200');
+      }
+    };
+
+    window.autoAlignTipsOnHand = function() {
+      state.tipTransforms = [
+        { x: 0.18, y: 0.62, scale: 0.85, angle: -28 },
+        { x: 0.34, y: 0.38, scale: 0.92, angle: -10 },
+        { x: 0.50, y: 0.32, scale: 1.0, angle: 0 },
+        { x: 0.66, y: 0.37, scale: 0.92, angle: 10 },
+        { x: 0.81, y: 0.48, scale: 0.80, angle: 22 }
+      ];
+      renderTryOnView();
+    };
+
+    window.updateSelectedTipTransform = function() {
+      const t = state.tipTransforms[state.activeNailIndex];
+      t.scale = parseFloat(document.getElementById('tipScaleSlider').value);
+      t.angle = parseFloat(document.getElementById('tipRotateSlider').value);
+      renderTryOnView();
+    };
+
+    function renderTryOnView() {
+      if (!state.handImage) return;
+      const maxW = 680;
+      const maxH = 620;
+      const ratio = Math.min(maxW / state.handImage.width, maxH / state.handImage.height);
+      tryOnCanvas.width = Math.round(state.handImage.width * ratio);
+      tryOnCanvas.height = Math.round(state.handImage.height * ratio);
+
+      tryOnCtx.clearRect(0, 0, tryOnCanvas.width, tryOnCanvas.height);
+      tryOnCtx.drawImage(state.handImage, 0, 0, tryOnCanvas.width, tryOnCanvas.height);
+
+      // Render each of the 5 tips at its transform position
+      const baseTipW = tryOnCanvas.width * 0.13;
+      const baseTipH = baseTipW * (TIP_H / TIP_W);
+
+      state.nails.forEach((nail, idx) => {
+        const t = state.tipTransforms[idx];
+        const px = t.x * tryOnCanvas.width;
+        const py = t.y * tryOnCanvas.height;
+        const w = baseTipW * t.scale;
+        const h = baseTipH * t.scale;
+
+        const off = document.createElement('canvas');
+        off.width = TIP_W;
+        off.height = TIP_H;
+        renderNailComposite(nail, off.getContext('2d'), TIP_W, TIP_H);
+
+        tryOnCtx.save();
+        tryOnCtx.translate(px, py);
+        tryOnCtx.rotate((t.angle * Math.PI) / 180);
+        tryOnCtx.shadowColor = 'rgba(0,0,0,0.45)';
+        tryOnCtx.shadowBlur = 10;
+        tryOnCtx.shadowOffsetY = 4;
+        tryOnCtx.drawImage(off, -w / 2, -h / 2, w, h);
+
+        if (idx === state.activeNailIndex) {
+          tryOnCtx.strokeStyle = '#4FFFB0';
+          tryOnCtx.lineWidth = 2;
+          tryOnCtx.setLineDash([4, 4]);
+          tryOnCtx.strokeRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8);
+        }
+        tryOnCtx.restore();
+      });
+    }
+
+    function getTryOnCoords(e) {
+      const r = tryOnCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((cx - r.left) / r.width) * tryOnCanvas.width,
+        y: ((cy - r.top) / r.height) * tryOnCanvas.height
+      };
+    }
+
+    tryOnCanvas.addEventListener('mousedown', (e) => {
+      const pt = getTryOnCoords(e);
+      if (state.tryOnDrawMode) {
+        // Map point to active tip local space
+        const t = state.tipTransforms[state.activeNailIndex];
+        const baseTipW = tryOnCanvas.width * 0.13 * t.scale;
+        const baseTipH = baseTipW * (TIP_H / TIP_W);
+        const lx = ((pt.x - (t.x * tryOnCanvas.width - baseTipW / 2)) / baseTipW) * TIP_W;
+        const ly = ((pt.y - (t.y * tryOnCanvas.height - baseTipH / 2)) / baseTipH) * TIP_H;
+        handleCanvasActionStart(state.nails[state.activeNailIndex], { x: lx, y: ly });
+        return;
+      }
+
+      // Hit test tips to drag
+      for (let i = 4; i >= 0; i--) {
+        const t = state.tipTransforms[i];
+        const dist = Math.hypot(pt.x - t.x * tryOnCanvas.width, pt.y - t.y * tryOnCanvas.height);
+        if (dist < 48) {
+          draggingTipIdx = i;
+          selectActiveNail(i);
+          dragOffset = { x: pt.x - t.x * tryOnCanvas.width, y: pt.y - t.y * tryOnCanvas.height };
+          document.getElementById('tipScaleSlider').value = t.scale;
+          document.getElementById('tipRotateSlider').value = t.angle;
+          break;
+        }
+      }
+    });
+
+    tryOnCanvas.addEventListener('mousemove', (e) => {
+      const pt = getTryOnCoords(e);
+      if (state.tryOnDrawMode && isDrawing) {
+        const t = state.tipTransforms[state.activeNailIndex];
+        const baseTipW = tryOnCanvas.width * 0.13 * t.scale;
+        const baseTipH = baseTipW * (TIP_H / TIP_W);
+        const lx = ((pt.x - (t.x * tryOnCanvas.width - baseTipW / 2)) / baseTipW) * TIP_W;
+        const ly = ((pt.y - (t.y * tryOnCanvas.height - baseTipH / 2)) / baseTipH) * TIP_H;
+        handleCanvasActionMove(state.nails[state.activeNailIndex], { x: lx, y: ly });
+        return;
+      }
+      if (draggingTipIdx >= 0) {
+        state.tipTransforms[draggingTipIdx].x = (pt.x - dragOffset.x) / tryOnCanvas.width;
+        state.tipTransforms[draggingTipIdx].y = (pt.y - dragOffset.y) / tryOnCanvas.height;
+        renderTryOnView();
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (draggingTipIdx >= 0) {
+        draggingTipIdx = -1;
+        triggerAutoSave();
+      }
+    });
+
+    // Touch support for TryOn
+    tryOnCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const pt = getTryOnCoords(e);
+      for (let i = 4; i >= 0; i--) {
+        const t = state.tipTransforms[i];
+        const dist = Math.hypot(pt.x - t.x * tryOnCanvas.width, pt.y - t.y * tryOnCanvas.height);
+        if (dist < 55) {
+          draggingTipIdx = i;
+          selectActiveNail(i);
+          dragOffset = { x: pt.x - t.x * tryOnCanvas.width, y: pt.y - t.y * tryOnCanvas.height };
+          break;
+        }
+      }
+    }, { passive: false });
+
+    tryOnCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (draggingTipIdx >= 0) {
+        const pt = getTryOnCoords(e);
+        state.tipTransforms[draggingTipIdx].x = (pt.x - dragOffset.x) / tryOnCanvas.width;
+        state.tipTransforms[draggingTipIdx].y = (pt.y - dragOffset.y) / tryOnCanvas.height;
+        renderTryOnView();
+      }
+    }, { passive: false });
+
+    tryOnCanvas.addEventListener('touchend', () => {
+      draggingTipIdx = -1;
+    });
+
+    // ==========================================
+    // 10. PHOTO COLOR & TEXTURE SAMPLER + CAMERA
+    // ==========================================
+    let cameraStream = null;
+    let cameraTargetMode = 'hand'; // 'hand' | 'sampler'
+    let currentFacingMode = 'environment';
+
+    window.openPhotoSamplerModal = function() {
+      document.getElementById('photoSamplerModal').classList.remove('hidden');
+    };
+
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    window.startLiveCamera = async function(target) {
+      cameraTargetMode = target;
+      document.getElementById('cameraModal').classList.remove('hidden');
+      const guide = document.getElementById('cameraHandGuide');
+      if (target === 'hand') guide.classList.remove('hidden');
+      else guide.classList.add('hidden');
+
+      try {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach(t => t.stop());
+        }
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: currentFacingMode }
+        });
+        document.getElementById('liveVideoFeed').srcObject = cameraStream;
+      } catch (err) {
+        showToast('No se pudo acceder a la cámara. Prueba subiendo una foto.');
+        stopLiveCamera();
+      }
+    };
+
+    window.switchCameraFacing = function() {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      startLiveCamera(cameraTargetMode);
+    };
+
+    window.stopLiveCamera = function() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      document.getElementById('cameraModal').classList.add('hidden');
+    };
+
+    window.captureCameraFrame = function() {
+      const video = document.getElementById('liveVideoFeed');
+      if (!video.videoWidth) return;
+      const cap = document.createElement('canvas');
+      cap.width = video.videoWidth;
+      cap.height = video.videoHeight;
+      cap.getContext('2d').drawImage(video, 0, 0);
+
+      const img = new Image();
+      img.onload = () => {
+        if (cameraTargetMode === 'hand') {
+          state.handImage = img;
+          renderTryOnView();
+          showToast('¡Foto de mano lista! Ajusta tus 5 tips ✨');
+        } else {
+          processSamplerSourceImage(img);
+        }
+      };
+      img.src = cap.toDataURL('image/png');
+      stopLiveCamera();
+    };
+
+    window.loadSamplerImage = function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => processSamplerSourceImage(img);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    function processSamplerSourceImage(img) {
+      const sc = document.getElementById('samplerCanvas');
+      const sctx = sc.getContext('2d');
+      document.getElementById('samplerPlaceholder').classList.add('hidden');
+
+      const scale = Math.min(440 / img.width, 280 / img.height);
+      sc.width = Math.round(img.width * scale);
+      sc.height = Math.round(img.height * scale);
+      sctx.drawImage(img, 0, 0, sc.width, sc.height);
+
+      // Extract 6 dominant vibrant colors automatically
+      const imgData = sctx.getImageData(0, 0, sc.width, sc.height).data;
+      const colorBuckets = {};
+      for (let i = 0; i < imgData.length; i += 40) {
+        const r = Math.round(imgData[i] / 24) * 24;
+        const g = Math.round(imgData[i + 1] / 24) * 24;
+        const b = Math.round(imgData[i + 2] / 24) * 24;
+        const hex = rgbToHex(Math.min(255, r), Math.min(255, g), Math.min(255, b));
+        colorBuckets[hex] = (colorBuckets[hex] || 0) + 1;
+      }
+
+      const sortedColors = Object.entries(colorBuckets)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 7)
+        .map(entry => entry[0]);
+
+      state.capturedPalette = sortedColors;
+      CURATED_PALETTES.captured = sortedColors;
+
+      // Also extract a default center 48x48 pattern swatch
+      captureTexturePatch(sc, sc.width / 2, sc.height / 2);
+
+      const resBox = document.getElementById('extractedResults');
+      const swatchesDiv = document.getElementById('extractedSwatches');
+      resBox.classList.remove('hidden');
+      swatchesDiv.innerHTML = '';
+
+      sortedColors.forEach(hex => {
+        const b = document.createElement('button');
+        b.className = 'w-8 h-8 rounded-xl border-2 border-white/30 shadow-md hover:scale-110 transition';
+        b.style.backgroundColor = hex;
+        b.title = hex;
+        b.onclick = () => {
+          setActiveColor(hex);
+          showToast(`Color seleccionado: ${hex}`);
+        };
+        swatchesDiv.appendChild(b);
+      });
+    }
+
+    function captureTexturePatch(sourceCanvas, cx, cy) {
+      const size = 48;
+      const patch = document.createElement('canvas');
+      patch.width = size;
+      patch.height = size;
+      const pctx = patch.getContext('2d');
+      const sx = Math.max(0, Math.min(sourceCanvas.width - size, cx - size / 2));
+      const sy = Math.max(0, Math.min(sourceCanvas.height - size, cy - size / 2));
+      pctx.drawImage(sourceCanvas, sx, sy, size, size, 0, 0, size, size);
+
+      state.capturedPattern = singleCtx.createPattern(patch, 'repeat');
+
+      const mini = document.getElementById('texturePreviewMini');
+      mini.getContext('2d').drawImage(patch, 0, 0, 32, 32);
+      document.getElementById('capturedTextureBox').classList.remove('hidden');
+    }
+
+    document.getElementById('samplerCanvas').addEventListener('click', (e) => {
+      const sc = e.target;
+      if (!sc.width) return;
+      const r = sc.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * sc.width;
+      const y = ((e.clientY - r.top) / r.height) * sc.height;
+      const px = sc.getContext('2d').getImageData(Math.floor(x), Math.floor(y), 1, 1).data;
+      const hex = rgbToHex(px[0], px[1], px[2]);
+      setActiveColor(hex);
+      captureTexturePatch(sc, x, y);
+      showToast(`Color ${hex} y textura clonados ✨`);
+    });
+
+    window.applyCapturedPaletteAndClose = function() {
+      renderPalette('captured');
+      closeModal('photoSamplerModal');
+      showToast('Paleta y textura cargadas en tu estudio 🎨');
+    };
+
+    // ==========================================
+    // 11. 3D CHARMS & STICKERS STAMPER
+    // ==========================================
+    function buildCharmsGrid() {
+      const grid = document.getElementById('charmsGrid');
+      grid.innerHTML = '';
+      CHARMS_LIBRARY.forEach(charm => {
+        const btn = document.createElement('button');
+        btn.className = 'p-2 rounded-xl bg-brand-card hover:bg-brand-pink/25 border border-white/10 flex flex-col items-center justify-center transition hover:scale-105';
+        btn.title = charm.label;
+        btn.innerHTML = `<span class="text-lg">${charm.emoji}</span>`;
+        btn.onclick = () => stampCharmOnNail(charm);
+        grid.appendChild(btn);
+      });
+    }
+
+    function stampCharmOnNail(charm) {
+      const nail = state.nails[state.activeNailIndex];
+      saveHistorySnapshot(nail);
+      const ctx = nail.layers.relief.getContext('2d');
+      const size = parseInt(document.getElementById('charmSizeSlider').value, 10) * 1.6;
+      const cx = TIP_W / 2 + (Math.random() - 0.5) * 40;
+      const cy = TIP_H * 0.55 + (Math.random() - 0.5) * 80;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetX = 3;
+      ctx.shadowOffsetY = 5;
+
+      if (charm.type === 'pearl') {
+        const grad = ctx.createRadialGradient(cx - size * 0.18, cy - size * 0.18, 2, cx, cy, size * 0.5);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.4, '#FFF0F5');
+        grad.addColorStop(0.85, '#D8B4C8');
+        grad.addColorStop(1, '#9D7A8C');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (charm.type === 'sparkle') {
+        ctx.fillStyle = state.activeColor;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - size * 0.6);
+        ctx.quadraticCurveTo(cx, cy, cx + size * 0.5, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + size * 0.6);
+        ctx.quadraticCurveTo(cx, cy, cx - size * 0.5, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - size * 0.6);
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else {
+        ctx.font = `${Math.round(size)}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(charm.emoji, cx, cy);
+      }
+      ctx.restore();
+
+      refreshAllViews();
+      triggerAutoSave();
+      showToast(`${charm.label} añadido en capa 3D 💎`);
+    }
+
+    // ==========================================
+    // 12. UI CONTROLLERS & NAVIGATION
+    // ==========================================
+    function buildFingerSelector() {
+      const grid = document.getElementById('fingerSelectorGrid');
+      grid.innerHTML = '';
+      FINGER_NAMES.forEach((f, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `py-1.5 rounded-xl text-[10px] font-bold transition ${
+          idx === state.activeNailIndex ? 'bg-brand-pink text-white shadow-pop' : 'bg-brand-card text-gray-400 hover:text-white'
+        }`;
+        btn.textContent = f.short;
+        btn.onclick = () => selectActiveNail(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    window.selectActiveNail = function(idx) {
+      state.activeNailIndex = idx;
+      buildFingerSelector();
+      syncControlsToActiveNail();
+      refreshAllViews();
+    };
+
+    function syncControlsToActiveNail() {
+      const nail = state.nails[state.activeNailIndex];
+      document.querySelectorAll('.shape-btn').forEach(b => {
+        const active = b.dataset.shape === nail.shape;
+        b.className = `shape-btn py-1.5 rounded-xl text-[10px] font-bold transition ${
+          active ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-300 hover:text-white'
+        }`;
+      });
+      document.querySelectorAll('.len-btn').forEach(b => {
+        const active = b.dataset.len === nail.length;
+        b.className = `len-btn py-1 rounded-lg text-[10px] font-bold transition ${
+          active ? 'bg-brand-mint text-brand-black' : 'bg-brand-card text-gray-300'
+        }`;
+      });
+      document.querySelectorAll('.effect-btn').forEach(b => {
+        const active = b.dataset.effect === nail.effect;
+        b.className = `effect-btn py-1.5 px-2 rounded-xl text-[10px] font-bold transition ${
+          active ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-300 hover:text-white'
+        }`;
+      });
+      const catCtrl = document.getElementById('catEyeControl');
+      if (nail.effect === 'cateye') catCtrl.classList.remove('hidden');
+      else catCtrl.classList.add('hidden');
+    }
+
+    window.setViewMode = function(mode) {
+      state.viewMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.className = 'mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition text-gray-400 hover:text-white';
+      });
+      const activeBtn = document.getElementById(`mode-${mode}`);
+      activeBtn.className = 'mode-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition bg-brand-pink text-white shadow-pop';
+
+      document.getElementById('singleViewContainer').classList.toggle('hidden', mode !== 'single');
+      document.getElementById('setViewContainer').classList.toggle('hidden', mode !== 'set');
+      document.getElementById('tryOnViewContainer').classList.toggle('hidden', mode !== 'tryon');
+      document.getElementById('zoomControls').classList.toggle('hidden', mode !== 'single');
+
+      const hints = {
+        single: ['🖌️', 'Modo Detalle: Dibuja personajes, line art y relieves 3D en alta precisión.'],
+        set: ['🖐️', 'Modo Mix & Match: Combina las 5 uñas de tu set y edita cada una al instante.'],
+        tryon: ['📸', 'Modo Virtual Try-On: Sube foto de tu mano o usa la cámara y ajusta los tips encima.']
+      };
+      document.getElementById('stageHintIcon').textContent = hints[mode][0];
+      document.getElementById('stageHintText').textContent = hints[mode][1];
+
+      if (mode === 'single') resizeSingleCanvas();
+      if (mode === 'set') renderSetView();
+      if (mode === 'tryon') renderTryOnView();
+    };
+
+    window.setNailShape = function(shape) {
+      state.nails[state.activeNailIndex].shape = shape;
+      syncControlsToActiveNail();
+      refreshAllViews();
+      triggerAutoSave();
+    };
+
+    window.setNailLength = function(len) {
+      state.nails[state.activeNailIndex].length = len;
+      syncControlsToActiveNail();
+      refreshAllViews();
+      triggerAutoSave();
+    };
+
+    window.applyShapeToAll = function() {
+      const curr = state.nails[state.activeNailIndex];
+      state.nails.forEach(n => {
+        n.shape = curr.shape;
+        n.length = curr.length;
+      });
+      refreshAllViews();
+      triggerAutoSave();
+      showToast(`Forma ${curr.shape.toUpperCase()} (${curr.length}) aplicada a las 5 uñas ✨`);
+    };
+
+    window.applyCurrentBaseToAll = function() {
+      const srcBase = state.nails[state.activeNailIndex].layers.base;
+      const srcEffect = state.nails[state.activeNailIndex].effect;
+      state.nails.forEach((n, idx) => {
+        if (idx !== state.activeNailIndex) {
+          saveHistorySnapshot(n);
+          const ctx = n.layers.base.getContext('2d');
+          ctx.clearRect(0, 0, TIP_W, TIP_H);
+          ctx.drawImage(srcBase, 0, 0);
+          n.effect = srcEffect;
+        }
+      });
+      refreshAllViews();
+      triggerAutoSave();
+      showToast('Base y efecto copiados a todo el set 💅');
+    };
+
+    window.setNailEffect = function(eff) {
+      state.nails[state.activeNailIndex].effect = eff;
+      syncControlsToActiveNail();
+      refreshAllViews();
+      triggerAutoSave();
+    };
+
+    window.updateCatEyeAngle = function(val) {
+      state.nails[state.activeNailIndex].catEyeAngle = parseInt(val, 10);
+      document.getElementById('catEyeAngleLabel').textContent = `${val}°`;
+      refreshAllViews();
+    };
+
+    window.applyOmbreBase = function() {
+      const c1 = document.getElementById('ombreColor1').value;
+      const c2 = document.getElementById('ombreColor2').value;
+      const nail = state.nails[state.activeNailIndex];
+      saveHistorySnapshot(nail);
+      const ctx = nail.layers.base.getContext('2d');
+      const grad = ctx.createLinearGradient(0, TIP_H * 0.1, 0, TIP_H * 0.92);
+      grad.addColorStop(0, c2);
+      grad.addColorStop(0.55, c1);
+      grad.addColorStop(1, c1);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, TIP_W, TIP_H);
+      refreshAllViews();
+      triggerAutoSave();
+      showToast('Degradado Ombré aplicado 🌅');
+    };
+
+    window.selectTool = function(tool) {
+      state.activeTool = tool;
+      document.querySelectorAll('.tool-btn').forEach(b => {
+        const active = b.dataset.tool === tool;
+        b.className = `tool-btn p-2 rounded-xl flex flex-col items-center gap-0.5 text-[10px] font-bold transition ${
+          active ? 'bg-brand-pink text-white shadow-pop' : 'bg-brand-card text-gray-300 hover:text-white'
+        }`;
+      });
+      // Auto-switch to relief layer if Gel 3D is chosen
+      if (tool === 'gel3d') selectLayer('relief');
+    };
+
+    window.selectLayer = function(layer) {
+      state.activeLayer = layer;
+      document.querySelectorAll('.layer-btn').forEach(b => {
+        const active = b.dataset.layer === layer;
+        b.className = `layer-btn w-full px-3 py-2 rounded-xl border flex items-center justify-between text-xs transition ${
+          active ? 'bg-brand-pink/20 border-brand-pink font-bold text-white' : 'bg-brand-card border-white/5 font-semibold text-gray-300 hover:text-white'
+        }`;
+      });
+    };
+
+    window.updateBrushSize = function(val) {
+      state.brushSize = parseInt(val, 10);
+      document.getElementById('brushSizeLabel').textContent = `${val} px`;
+    };
+
+    window.updateBrushOpacity = function(val) {
+      state.brushOpacity = parseInt(val, 10) / 100;
+      document.getElementById('brushOpacityLabel').textContent = `${val}%`;
+    };
+
+    window.toggleSymmetry = function() {
+      state.symmetry = !state.symmetry;
+      const btn = document.getElementById('symmetryToggle');
+      btn.textContent = state.symmetry ? 'ON' : 'OFF';
+      btn.className = state.symmetry
+        ? 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-brand-mint text-brand-black transition'
+        : 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-brand-card text-gray-400 border border-white/10 transition';
+      renderSingleView();
+    };
+
+    window.adjustZoom = function(delta) {
+      state.zoom = Math.max(0.6, Math.min(2.2, +(state.zoom + delta).toFixed(2)));
+      document.getElementById('zoomLevelText').textContent = `${Math.round(state.zoom * 100)}%`;
+      document.getElementById('singleCanvasWrapper').style.transform = `scale(${state.zoom})`;
+    };
+
+    window.resetZoom = function() {
+      state.zoom = 1.0;
+      document.getElementById('zoomLevelText').textContent = '100%';
+      document.getElementById('singleCanvasWrapper').style.transform = 'scale(1)';
+    };
+
+    window.setActiveColor = function(hex) {
+      state.activeColor = hex;
+      document.getElementById('mainColorPicker').value = hex;
+      document.getElementById('activeColorHex').textContent = hex.toUpperCase();
+    };
+
+    window.renderPalette = function(key) {
+      document.querySelectorAll('.pal-tab').forEach(t => {
+        const active = t.dataset.pal === key;
+        t.className = `pal-tab px-2.5 py-1 rounded-full whitespace-nowrap transition ${
+          active ? 'bg-brand-pink text-white' : 'bg-brand-card text-gray-400 hover:text-white'
+        }`;
+      });
+      const grid = document.getElementById('colorSwatchesGrid');
+      grid.innerHTML = '';
+      const colors = CURATED_PALETTES[key] || CURATED_PALETTES.brand;
+      colors.forEach(hex => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full aspect-square rounded-xl border border-white/20 shadow-sm hover:scale-110 transition';
+        btn.style.backgroundColor = hex;
+        btn.title = hex;
+        btn.onclick = () => setActiveColor(hex);
+        grid.appendChild(btn);
+      });
+    };
+
+    function refreshAllViews() {
+      renderSingleView();
+      renderSetView();
+      if (state.viewMode === 'tryon') renderTryOnView();
+    }
+
+    // ==========================================
+    // 13. PROJECT MANAGER & CLOUD SAVE / LOAD
+    // ==========================================
+    let autoSaveTimer = null;
+
+    document.getElementById('projectTitleInput').addEventListener('input', (e) => {
+      state.projectTitle = e.target.value || 'Sin Título';
+      triggerAutoSave();
+    });
+
+    function triggerAutoSave() {
+      const badge = document.getElementById('saveStatusBadge');
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-ping"></span> Guardando...`;
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        saveCurrentProjectToCloud();
+      }, 1200);
+    }
+
+    function generateSetThumbnail() {
+      const c = document.createElement('canvas');
+      c.width = 420;
+      c.height = 180;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#15151C';
+      ctx.fillRect(0, 0, c.width, c.height);
+      state.nails.forEach((nail, i) => {
+        renderNailComposite(nail, ctx, 72, 136);
+        const temp = document.createElement('canvas');
+        temp.width = 72;
+        temp.height = 136;
+        renderNailComposite(nail, temp.getContext('2d'), 72, 136);
+        ctx.drawImage(temp, 16 + i * 78, 22);
+      });
+      return c.toDataURL('image/jpeg', 0.72);
+    }
+
+    function serializeProjectData() {
+      return {
+        id: state.projectId,
+        title: state.projectTitle,
+        updatedAt: new Date().toISOString(),
+        thumbnail: generateSetThumbnail(),
+        nails: state.nails.map(n => ({
+          shape: n.shape,
+          length: n.length,
+          effect: n.effect,
+          catEyeAngle: n.catEyeAngle,
+          base: n.layers.base.toDataURL('image/png'),
+          art: n.layers.art.toDataURL('image/png'),
+          relief: n.layers.relief.toDataURL('image/png')
+        }))
+      };
+    }
+
+    async function saveCurrentProjectToCloud() {
+      const data = serializeProjectData();
+      // Keep in memory list updated
+      const existingIdx = state.savedProjects.findIndex(p => p.id === data.id);
+      if (existingIdx >= 0) state.savedProjects[existingIdx] = data;
+      else state.savedProjects.unshift(data);
+
+      try {
+        if (isFirebaseReady && currentUser && db) {
+          const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'nail_projects', data.id);
+          await setDoc(docRef, data);
+        }
+        document.getElementById('saveStatusBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span> Guardado`;
+      } catch (err) {
+        console.warn('Save notice:', err);
+        document.getElementById('saveStatusBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span> Sesión activa`;
+      }
+    }
+
+    async function loadProjectsFromCloud() {
+      if (!isFirebaseReady || !currentUser || !db) return;
+      try {
+        const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'nail_projects');
+        const snap = await getDocs(colRef);
+        const list = [];
+        snap.forEach(d => list.push(d.data()));
+        list.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+        if (list.length > 0) {
+          state.savedProjects = list;
+        }
+      } catch (err) {
+        console.warn('Load projects warning:', err);
+      }
+    }
+
+    window.openProjectsModal = async function() {
+      await saveCurrentProjectToCloud();
+      renderProjectsGrid();
+      document.getElementById('projectsModal').classList.remove('hidden');
+    };
+
+    function renderProjectsGrid() {
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = '';
+
+      if (state.savedProjects.length === 0) {
+        grid.innerHTML = `<p class="text-xs text-gray-400 col-span-full text-center py-8">Aún no tienes proyectos guardados. ¡Empieza a diseñar tu primer set!</p>`;
+        return;
+      }
+
+      state.savedProjects.forEach(proj => {
+        const card = document.createElement('div');
+        card.className = 'bg-brand-black/80 border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-brand-pink transition';
+        const dateStr = new Date(proj.updatedAt).toLocaleDateString('es-AR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+        card.innerHTML = `
+          <img src="${proj.thumbnail}" alt="${proj.title}" class="w-full h-28 object-cover border-b border-white/10" />
+          <div class="p-3 space-y-2">
+            <div>
+              <h4 class="font-bold text-xs text-white truncate">${proj.title}</h4>
+              <span class="text-[10px] text-gray-400">${dateStr}</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button class="load-proj-btn flex-1 py-1.5 rounded-xl bg-brand-pink text-white text-[11px] font-bold hover:brightness-110">Abrir</button>
+              <button class="del-proj-btn px-2.5 py-1.5 rounded-xl bg-brand-card text-red-400 hover:bg-red-500/20 text-[11px]">🗑️</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.load-proj-btn').onclick = () => loadProjectIntoEditor(proj);
+        card.querySelector('.del-proj-btn').onclick = () => deleteProject(proj.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function loadProjectIntoEditor(proj) {
+      state.projectId = proj.id;
+      state.projectTitle = proj.title;
+      document.getElementById('projectTitleInput').value = proj.title;
+
+      proj.nails.forEach((nData, idx) => {
+        const nail = state.nails[idx];
+        nail.shape = nData.shape;
+        nail.length = nData.length;
+        nail.effect = nData.effect;
+        nail.catEyeAngle = nData.catEyeAngle || 45;
+
+        ['base', 'art', 'relief'].forEach(layerKey => {
+          const img = new Image();
+          img.onload = () => {
+            const ctx = nail.layers[layerKey].getContext('2d');
+            ctx.clearRect(0, 0, TIP_W, TIP_H);
+            ctx.drawImage(img, 0, 0);
+            refreshAllViews();
+          };
+          img.src = nData[layerKey];
+        });
+      });
+
+      syncControlsToActiveNail();
+      closeModal('projectsModal');
+      showToast(`Proyecto "${proj.title}" cargado ✨`);
+    }
+
+    window.createNewProject = function() {
+      state.projectId = 'proj_' + Date.now();
+      state.projectTitle = 'Nuevo Set Custom ✨';
+      document.getElementById('projectTitleInput').value = state.projectTitle;
+      state.nails = [];
+      for (let i = 0; i < 5; i++) {
+        state.nails.push(createNailModel(i));
+      }
+      syncControlsToActiveNail();
+      refreshAllViews();
+      closeModal('projectsModal');
+      showToast('Nuevo lienzo creado 🎨');
+    };
+
+    async function deleteProject(id) {
+      state.savedProjects = state.savedProjects.filter(p => p.id !== id);
+      if (isFirebaseReady && currentUser && db) {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'nail_projects', id));
+        } catch (e) {}
+      }
+      renderProjectsGrid();
+      showToast('Proyecto eliminado');
+    }
+
+    // ==========================================
+    // 14. HIGH-RES PNG EXPORT & WEB SHARE API
+    // ==========================================
+    let currentExportStyle = 'brandCard';
+    let lastExportDataUrl = '';
+
+    window.openExportModal = function() {
+      generateExportImage();
+      document.getElementById('exportModal').classList.remove('hidden');
+    };
+
+    window.setExportStyle = function(style) {
+      currentExportStyle = style;
+      document.querySelectorAll('.exp-style-btn').forEach(b => {
+        b.className = 'exp-style-btn py-2 px-3 rounded-xl bg-brand-card text-gray-300 text-xs font-bold';
+      });
+      document.getElementById(`exp-${style}`).className = 'exp-style-btn py-2 px-3 rounded-xl bg-brand-pink text-white text-xs font-bold';
+      generateExportImage();
+    };
+
+    function generateExportImage() {
+      const out = document.createElement('canvas');
+      const ctx = out.getContext('2d');
+
+      if (currentExportStyle === 'singleDetail') {
+        out.width = 1080;
+        out.height = 1920;
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1920);
+        bg.addColorStop(0, '#181822');
+        bg.addColorStop(1, '#261724');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        const tipC = document.createElement('canvas');
+        tipC.width = 720;
+        tipC.height = 1360;
+        renderNailComposite(state.nails[state.activeNailIndex], tipC.getContext('2d'), 720, 1360);
+        ctx.drawImage(tipC, 180, 220);
+
+        drawBrandWatermark(ctx, 1080, 1920);
+      } else if (currentExportStyle === 'transparentSet') {
+        out.width = 2000;
+        out.height = 820;
+        ctx.clearRect(0, 0, out.width, out.height);
+        const scales = [0.88, 0.96, 1.0, 0.95, 0.82];
+        state.nails.forEach((nail, idx) => {
+          const w = 340 * scales[idx];
+          const h = 640 * scales[idx];
+          const temp = document.createElement('canvas');
+          temp.width = Math.round(w);
+          temp.height = Math.round(h);
+          renderNailComposite(nail, temp.getContext('2d'), temp.width, temp.height);
+          ctx.drawImage(temp, 85 + idx * 375 + (340 - w) / 2, 720 - h);
+        });
+      } else {
+        // Brand Studio Presentation Card (HD 2048 x 1360)
+        out.width = 2048;
+        out.height = 1360;
+
+        const bg = ctx.createLinearGradient(0, 0, 2048, 1360);
+        bg.addColorStop(0, '#121218');
+        bg.addColorStop(0.55, '#1F1622');
+        bg.addColorStop(1, '#132421');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 2048, 1360);
+
+        // Decorative glow orbs
+        const glow1 = ctx.createRadialGradient(350, 300, 20, 350, 300, 500);
+        glow1.addColorStop(0, 'rgba(255, 42, 133, 0.25)');
+        glow1.addColorStop(1, 'rgba(255, 42, 133, 0)');
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, 2048, 1360);
+
+        const glow2 = ctx.createRadialGradient(1700, 1050, 20, 1700, 1050, 500);
+        glow2.addColorStop(0, 'rgba(79, 255, 176, 0.2)');
+        glow2.addColorStop(1, 'rgba(79, 255, 176, 0)');
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, 2048, 1360);
+
+        // Gold frame
+        ctx.strokeStyle = '#F5C451';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(48, 48, 1952, 1264);
+
+        // Header Title
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 58px "Fredoka", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('A Claws Studios', 1024, 155);
+
+        ctx.fillStyle = '#4FFFB0';
+        ctx.font = '600 32px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${state.projectTitle}  •  Press-On Concept Sketch`, 1024, 212);
+
+        // Draw all 5 nails in HD
+        const scales = [0.88, 0.96, 1.0, 0.95, 0.82];
+        state.nails.forEach((nail, idx) => {
+          const w = 330 * scales[idx];
+          const h = 625 * scales[idx];
+          const x = 115 + idx * 370 + (330 - w) / 2;
+          const y = 960 - h;
+
+          const temp = document.createElement('canvas');
+          temp.width = Math.round(w);
+          temp.height = Math.round(h);
+          renderNailComposite(nail, temp.getContext('2d'), temp.width, temp.height);
+          ctx.drawImage(temp, x, y);
+
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`${FINGER_NAMES[idx].name} (${nail.shape.toUpperCase()} · ${nail.length})`, 115 + idx * 370 + 165, 1025);
+        });
+
+        drawBrandWatermark(ctx, 2048, 1360);
+      }
+
+      lastExportDataUrl = out.toDataURL('image/png', 1.0);
+      document.getElementById('exportPreviewImg').src = lastExportDataUrl;
+    }
+
+    function drawBrandWatermark(ctx, w, h) {
+      ctx.save();
+      ctx.fillStyle = '#F5C451';
+      ctx.font = 'italic bold 34px "Playfair Display", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✦ AC  |  @aclaws.studios  •  Wearable Press-On Art ✦', w / 2, h - 85);
+      ctx.restore();
+    }
+
+    window.downloadExportedPNG = function() {
+      const link = document.createElement('a');
+      const safeName = state.projectTitle.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      link.download = `AClawsStudios_${safeName}.png`;
+      link.href = lastExportDataUrl;
+      link.click();
+      showToast('Descargando PNG en Alta Calidad ✨');
+    };
+
+    window.copyExportedImage = async function() {
+      try {
+        const res = await fetch(lastExportDataUrl);
+        const blob = await res.blob();
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast('¡Imagen HD copiada al portapapeles! 📋');
+      } catch (err) {
+        // Fallback text copy
+        const dummy = document.createElement('textarea');
+        dummy.value = `Mira mi boceto de "${state.projectTitle}" creado en A Claws Studios ✨`;
+        document.body.appendChild(dummy);
+        dummy.select();
+        document.execCommand('copy');
+        document.body.removeChild(dummy);
+        showToast('Descripción copiada (usa Descargar PNG para la imagen)');
+      }
+    };
+
+    window.shareExportedImage = async function() {
+      try {
+        const res = await fetch(lastExportDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], 'AClawsStudios_Design.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: `${state.projectTitle} - A Claws Studios`,
+            text: 'Boceto de press-on nails creado en A Claws Studios ✨💅',
+            files: [file]
+          });
+        } else {
+          downloadExportedPNG();
+        }
+      } catch (err) {
+        downloadExportedPNG();
+      }
+    };
+
+    // ==========================================
+    // 15. UTILITIES & KEYBOARD SHORTCUTS
+    // ==========================================
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'bg-brand-surface/95 border border-brand-pink/50 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-pop flex items-center gap-2 transition-all transform translate-y-0';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.viewMode === 'single') resizeSingleCanvas();
+    });
+
+    // ==========================================
+    // 16. INITIALIZATION
+    // ==========================================
+    window.addEventListener('load', () => {
+      buildFingerSelector();
+      buildSetViewDOM();
+      buildCharmsGrid();
+      renderPalette('brand');
+      syncControlsToActiveNail();
+      resizeSingleCanvas();
+      initDefaultHandPlaceholder();
+      initCloudStorage();
+    });
+  </script>
+</body>
+</html>
